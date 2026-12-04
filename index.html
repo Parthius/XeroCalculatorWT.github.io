@@ -7,20 +7,14 @@
     <meta name="theme-color" content="#06070a" />
     <title>Xero Calculator — دستیار ایونت‌های War Thunder</title>
 
-    <!-- فونت فارسی وزیرمتن و فونت کدنویسی JetBrains Mono برای بخش‌های فنی گیت‌هاب -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- هسته React 18 و Babel برای اجرای کامپوننت‌های ماژولار JSX در محیط تک‌فایل GitHub Pages -->
     <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-    <script src="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js"></script>
 
-    <!-- پیکربندی Tailwind -->
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -60,7 +54,6 @@
         };
     </script>
 
-    <!-- لایه استایل‌های اختصاصی CSS3 برای انیمیشن‌ها، افکت Spotlight، اسکن‌لاین و تغییر نرم اسکرین‌شات -->
     <style>
         :root {
             --accent-color: #2ee59d;
@@ -69,9 +62,7 @@
             --accent-soft: rgba(46, 229, 157, 0.10);
         }
 
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             background-color: #06070a;
@@ -82,9 +73,8 @@
             transition: background-color 0.35s ease, color 0.35s ease;
         }
 
-        /* شبکه نقطه‌ای پس‌زمینه در حالت شب و روز */
         .bg-tactical-grid {
-            background-image: 
+            background-image:
                 radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(6, 7, 10, 0.2), #06070a 92%);
             background-size: 28px 28px, 100% 100%;
@@ -96,33 +86,23 @@
         }
 
         html:not(.dark) .bg-tactical-grid {
-            background-image: 
+            background-image:
                 radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(244, 246, 250, 0.3), #f4f6fa 92%);
             background-size: 28px 28px, 100% 100%;
         }
 
-        /* افکت اسکن‌لاین ظریف مانیتور گیمینگ */
         .crt-scanlines {
             background: linear-gradient(
-                rgba(18, 16, 16, 0) 50%, 
+                rgba(18, 16, 16, 0) 50%,
                 rgba(0, 0, 0, 0.28) 50%
             );
             background-size: 100% 4px;
         }
 
-        /* انیمیشن ورود آبشاری (Hero Stagger) */
         @keyframes fadeUpBlur {
-            0% {
-                opacity: 0;
-                transform: translateY(22px) scale(0.98);
-                filter: blur(6px);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-                filter: blur(0);
-            }
+            0% { opacity: 0; transform: translateY(22px) scale(0.98); filter: blur(6px); }
+            100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
         }
 
         .animate-stagger-1 { animation: fadeUpBlur 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both; }
@@ -130,25 +110,15 @@
         .animate-stagger-3 { animation: fadeUpBlur 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both; }
         .animate-stagger-4 { animation: fadeUpBlur 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.40s both; }
 
-        /* انیمیشن تغییر نرم اسکرین‌شات */
         @keyframes screenshotReveal {
-            0% {
-                opacity: 0;
-                transform: scale(0.975);
-                filter: blur(8px);
-            }
-            100% {
-                opacity: 1;
-                transform: scale(1);
-                filter: blur(0);
-            }
+            0% { opacity: 0; transform: scale(0.975); filter: blur(8px); }
+            100% { opacity: 1; transform: scale(1); filter: blur(0); }
         }
 
         .screenshot-enter {
             animation: screenshotReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
-        /* افکت Spotlight روی کارت‌های امکانات */
         .spotlight-card {
             position: relative;
             background: #13151b;
@@ -178,9 +148,7 @@
             z-index: 1;
         }
 
-        .spotlight-card:hover::before {
-            opacity: 1;
-        }
+        .spotlight-card:hover::before { opacity: 1; }
 
         .spotlight-card:hover {
             border-color: rgba(46, 229, 157, 0.45);
@@ -192,7 +160,6 @@
             box-shadow: 0 18px 35px -15px rgba(15, 23, 42, 0.14), 0 0 22px -8px rgba(16, 185, 129, 0.22);
         }
 
-        /* افکت Scroll Reveal */
         .reveal-on-scroll {
             opacity: 0;
             transform: translateY(28px);
@@ -204,7 +171,6 @@
             transform: translateY(0);
         }
 
-        /* هدر شیشه‌ای */
         .glass-header {
             background: rgba(6, 7, 10, 0.78);
             backdrop-filter: blur(14px);
@@ -216,1115 +182,1039 @@
             background: rgba(255, 255, 255, 0.84);
         }
 
-        /* اسکرول‌بار سفارشی */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #06070a;
-        }
-        html:not(.dark) ::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #1f232e;
-            border-radius: 9999px;
-        }
-        html:not(.dark) ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #2ee59d;
-        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #06070a; }
+        html:not(.dark) ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #1f232e; border-radius: 9999px; }
+        html:not(.dark) ::-webkit-scrollbar-thumb { background: #cbd5e1; }
+        ::-webkit-scrollbar-thumb:hover { background: #2ee59d; }
     </style>
 </head>
 <body class="bg-obsidian bg-tactical-grid text-slate-200 dark:text-slate-200 selection:bg-emeraldneon selection:text-obsidian">
-    <!-- نقطه اتصال اپلیکیشن React -->
     <div id="root"></div>
 
-    <!-- معماری ماژولار JavaScript / React JSX / TypeScript JSDoc (تبدیل مستقیم بدون تزریق import ماژولی) -->
-    <script id="xero-jsx-source" type="text/plain">
-        const { useState, useEffect, useRef, useCallback } = React;
+    <script>
+        (function () {
+            const { createElement: h, useState, useEffect, useRef, useCallback } = React;
 
-        /**
-         * کامپوننت کمکی رندر آیکون‌های برداری (SVG)
-         */
-        const IconSvg = ({ d, className = 'w-5 h-5' }) => (
-            <svg
-                className={className}
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-            >
-                <path d={d} />
-            </svg>
-        );
-
-        /**
-         * @typedef {Object} ThemeScreenshotConfig
-         * @property {string} id - شناسه یکتای تم
-         * @property {string} label - نام نمایشی فارسی + انگلیسی
-         * @property {string} badge - تگ بالای پنجره اسکرین‌شات
-         * @property {string} accent - رنگ اصلی تم (Hex)
-         * @property {string} secondary - رنگ مکمل تم
-         * @property {string} glow - رنگ هاله نورانی پشت مانیتور
-         * @property {string} nightScreenshot - مسیر فایل اسکرین‌شات حالت شب (sc_night.png)
-         * @property {string} dayScreenshot - مسیر فایل اسکرین‌شات حالت روز (sc_day.png)
-         * @property {string} motto - شعار یا متن اختصاصی هر تم در محیط برنامه
-         * @property {string} targetScore - نمونه امتیاز استیج در پیش‌نمایش
-         * @property {string} battleMode - مود نبرد نمونه
-         */
-
-        /** @type {ThemeScreenshotConfig[]} */
-        const THEME_CONFIGS = [
-            {
-                id: 'default',
-                label: 'Default (اصلی)',
-                badge: 'DEFAULT EDITION',
-                accent: '#2ee59d',
-                secondary: '#10b981',
-                glow: 'rgba(46, 229, 157, 0.30)',
-                nightScreenshot: './sc_night.png',
-                dayScreenshot: './sc_day.png',
-                motto: 'سریع حساب کن، برگرد تو بتل!',
-                targetScore: '45,000',
-                battleMode: 'Realistic Battles (1.60x)'
-            },
-            {
-                id: 'ussr',
-                label: 'شوروی (USSR)',
-                badge: 'USSR THEME',
-                accent: '#ef4444',
-                secondary: '#f87171',
-                glow: 'rgba(239, 68, 68, 0.32)',
-                nightScreenshot: './sc_ussr_night.png',
-                dayScreenshot: './sc_ussr_day.png',
-                motto: 'برای مادرمیهن و ستاره‌های ایونت!',
-                targetScore: '45,000',
-                battleMode: 'Ground RB — Rank VII (1.60x)'
-            },
-            {
-                id: 'usa',
-                label: 'آمریکا (USA)',
-                badge: 'USAF / ARMY THEME',
-                accent: '#3b82f6',
-                secondary: '#60a5fa',
-                glow: 'rgba(59, 130, 246, 0.32)',
-                nightScreenshot: './sc_usa_night.png',
-                dayScreenshot: './sc_usa_day.png',
-                motto: 'آزادی یعنی تموم کردن استیج قبل از شام!',
-                targetScore: '40,000',
-                battleMode: 'Air Realistic (1.40x)'
-            },
-            {
-                id: 'germany',
-                label: 'آلمان (Germany)',
-                badge: 'BUNDESWEHR / REICH THEME',
-                accent: '#f59e0b',
-                secondary: '#fbbf24',
-                glow: 'rgba(245, 158, 11, 0.30)',
-                nightScreenshot: './sc_germany_night.png',
-                dayScreenshot: './sc_germany_day.png',
-                motto: 'دقت مهندسی آلمانی در محاسبه کوپن‌ها',
-                targetScore: '45,000',
-                battleMode: 'Ground RB — Leopard Lineup'
-            },
-            {
-                id: 'china',
-                label: 'چین (China)',
-                badge: 'PLA RED-GOLD THEME',
-                accent: '#dc2626',
-                secondary: '#facc15',
-                glow: 'rgba(220, 38, 38, 0.34)',
-                nightScreenshot: './sc_china_night.png',
-                dayScreenshot: './sc_china_day.png',
-                motto: 'اژدهای سرخ در مسیر فتح تمام استیج‌ها!',
-                targetScore: '45,000',
-                battleMode: 'Top Tier Mixed (1.60x)'
-            }
-        ];
-
-        /**
-         * لیست امکانات برنامه با لحن خودمونی و گیمینگ
-         */
-        const FEATURES_LIST = [
-            {
-                id: 'stage-calc',
-                title: 'محاسبه دقیق امتیاز استیج',
-                desc: 'فقط امتیاز فعلیت و ضریب مود (AB / RB / SB) رو بزن تا ببینی دقیقاً چند دست دیگه باید بازی کنی.',
-                tag: 'Stage Tracker',
-                iconPath: 'M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z'
-            },
-            {
-                id: 'coupon-calc',
-                title: 'حساب‌کتاب کوپن قابل فروش',
-                desc: 'می‌خوای ماشین یا هواپیمای ایونت رو تو مارکت بفروشی؟ با یه کلیک سقف امتیاز کوپن رو دربیار.',
-                tag: 'Marketplace Coupon',
-                iconPath: 'M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z'
-            },
-            {
-                id: 'nation-themes',
-                title: 'تم اختصاصی ۱۱ کشور بازی',
-                desc: 'از شوروی و آمریکا گرفته تا آلمان و چین؛ ظاهر برنامه رو با کشور محبوبت ست کن تا چشمات خسته نشه.',
-                tag: '11 Nation Themes',
-                iconPath: 'M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01'
-            },
-            {
-                id: 'player-card',
-                title: 'کارت وضعیت و آمار پلیر',
-                desc: 'آمار وین‌ریت، رنک و پیشرفت کلی خودت رو همیشه دم دستت داشته باش بدون اینکه از بازی بیای بیرون.',
-                tag: 'Player Card',
-                iconPath: 'M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2'
-            },
-            {
-                id: 'live-news',
-                title: 'اخبار زنده و تایمر ایونت‌ها',
-                desc: 'دیگه هیچ استیجی رو بخاطر فراموش کردن ساعت ریست سرور از دست نده؛ تایمر معکوس همیشه بیداره.',
-                tag: 'Event Timer',
-                iconPath: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z'
-            },
-            {
-                id: 'daily-crate',
-                title: 'صندوقچه شانس روزانه',
-                desc: 'وسط خستگی گرایند، روزی یه بار صندوقچه داخل برنامه رو باز کن و جایزه‌های فان و بوستر بگیر!',
-                tag: 'Daily Lootbox',
-                iconPath: 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4'
-            }
-        ];
-
-        /**
-         * کامپوننت پیش‌نمایش اسکرین‌شات با پشتیبانی از حالت روز (sc_day.png) و شب (sc_night.png) + Fallback باکیفیت
-         */
-        const ThemeScreenshotViewport = ({ theme, isDayMode, onOpenLightbox }) => {
-            const [imgFailed, setImgFailed] = useState(false);
-
-            // انتخاب فایل تصویر بر اساس حالت روز یا شب
-            const activeScreenshotPath = isDayMode ? theme.dayScreenshot : theme.nightScreenshot;
-
-            // با تغییر تم یا تغییر وضعیت روز/شب، وضعیت بارگذاری تصویر ریست می‌شود
-            useEffect(() => {
-                setImgFailed(false);
-            }, [theme.id, isDayMode]);
-
-            return (
-                <div
-                    key={`${theme.id}-${isDayMode ? 'day' : 'night'}`}
-                    onClick={() => onOpenLightbox(theme, imgFailed, activeScreenshotPath)}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => e.key === 'Enter' && onOpenLightbox(theme, imgFailed, activeScreenshotPath)}
-                    title="برای بزرگ‌نمایی اسکرین‌شات کلیک کنید"
-                    className={`screenshot-enter group relative w-full rounded-2xl overflow-hidden border cursor-zoom-in select-none transition-all duration-300 ${
-                        isDayMode ? 'bg-white' : 'bg-[#0c0e13]'
-                    }`}
-                    style={{
-                        borderColor: `${theme.accent}66`,
-                        boxShadow: isDayMode
-                            ? `0 25px 60px -15px rgba(15, 23, 42, 0.16), 0 0 35px -10px ${theme.glow}`
-                            : `0 25px 70px -15px rgba(0, 0, 0, 0.85), 0 0 45px -10px ${theme.glow}`
-                    }}
-                >
-                    {/* نوار بالای پنجره دسکتاپ (Window Titlebar) */}
-                    <div className={`flex items-center justify-between px-4 py-3 border-b transition-colors ${
-                        isDayMode ? 'bg-slate-100 border-slate-200' : 'bg-[#10131a] border-white/10'
-                    }`}>
-                        <div className="flex items-center gap-2">
-                            <span className="w-3 h-3 rounded-full bg-[#ff5f56]"></span>
-                            <span className="w-3 h-3 rounded-full bg-[#ffbd2e]"></span>
-                            <span className="w-3 h-3 rounded-full bg-[#27c93f]"></span>
-                            <span className={`mr-2 font-mono text-[11px] hidden sm:inline ${
-                                isDayMode ? 'text-slate-600' : 'text-slate-400'
-                            }`}>
-                                {activeScreenshotPath} ({isDayMode ? 'حالت روز' : 'حالت شب'})
-                            </span>
-                        </div>
-
-                        <div className="flex items-center gap-2">
-                            <span
-                                className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-md border"
-                                style={{
-                                    color: isDayMode ? '#0f172a' : theme.accent,
-                                    borderColor: `${theme.accent}55`,
-                                    backgroundColor: `${theme.accent}22`
-                                }}
-                            >
-                                {theme.badge}
-                            </span>
-                            <span className={`text-xs transition-colors flex items-center gap-1 px-2 py-0.5 rounded-md ${
-                                isDayMode
-                                    ? 'text-slate-600 group-hover:text-slate-900 bg-slate-200/80'
-                                    : 'text-slate-400 group-hover:text-white bg-white/5'
-                            }`}>
-                                <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
-                                </svg>
-                                <span className="hidden sm:inline">بزرگ‌نمایی</span>
-                            </span>
-                        </div>
-                    </div>
-
-                    {/* بدنه اسکرین‌شات: نمایش تصویر واقعی یا رندر شبیه‌ساز اسکرین‌شات برنامه */}
-                    <div className={`relative aspect-[16/9] w-full overflow-hidden ${
-                        isDayMode ? 'bg-slate-50' : 'bg-[#090b10]'
-                    }`}>
-                        {!imgFailed ? (
-                            <img
-                                src={activeScreenshotPath}
-                                alt={`اسکرین‌شات ${isDayMode ? 'روز' : 'شب'} برنامه Xero Calculator — تم ${theme.label}`}
-                                onError={() => setImgFailed(true)}
-                                className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
-                            />
-                        ) : (
-                            /* رندر باکیفیت محیط واقعی نرم‌افزار Xero Calculator به عنوان اسکرین‌شات پیش‌فرض در دو حالت روز و شب */
-                            <div className={`w-full h-full p-4 sm:p-7 flex flex-col justify-between relative transition-colors ${
-                                isDayMode
-                                    ? 'bg-gradient-to-br from-white via-slate-50 to-slate-100'
-                                    : 'bg-gradient-to-br from-[#0d1017] via-[#090b10] to-[#06070a]'
-                            }`}>
-                                {/* هاله رنگی تم در پس‌زمینه پنجره برنامه */}
-                                <div
-                                    className={`pointer-events-none absolute -top-20 -right-20 w-80 h-80 rounded-full blur-[95px] transition-opacity duration-500 ${
-                                        isDayMode ? 'opacity-20' : 'opacity-35'
-                                    }`}
-                                    style={{ backgroundColor: theme.accent }}
-                                />
-                                <div
-                                    className={`pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full blur-[95px] transition-opacity duration-500 ${
-                                        isDayMode ? 'opacity-15' : 'opacity-25'
-                                    }`}
-                                    style={{ backgroundColor: theme.secondary }}
-                                />
-
-                                {/* هدر داخلی نرم‌افزار دسکتاپ */}
-                                <div className={`relative z-10 flex flex-wrap items-center justify-between gap-3 border-b pb-3.5 ${
-                                    isDayMode ? 'border-slate-200' : 'border-white/10'
-                                }`}>
-                                    <div className="flex items-center gap-3">
-                                        <div
-                                            className="w-10 h-10 rounded-xl flex items-center justify-center font-black text-obsidian shadow-lg"
-                                            style={{ backgroundColor: theme.accent }}
-                                        >
-                                            X
-                                        </div>
-                                        <div className="text-right">
-                                            <div className={`text-sm sm:text-base font-extrabold flex items-center gap-2 ${
-                                                isDayMode ? 'text-slate-900' : 'text-white'
-                                            }`}>
-                                                <span>Xero Calculator v2.3.1</span>
-                                                <span
-                                                    className="text-[10px] font-mono px-2 py-0.5 rounded"
-                                                    style={{
-                                                        backgroundColor: `${theme.accent}25`,
-                                                        color: isDayMode ? '#0f172a' : theme.accent
-                                                    }}
-                                                >
-                                                    {theme.label} • {isDayMode ? 'Day UI' : 'Night UI'}
-                                                </span>
-                                            </div>
-                                            <div className={`text-xs ${isDayMode ? 'text-slate-600' : 'text-slate-400'}`}>
-                                                {theme.motto}
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    {/* تب‌های داخلی اپلیکیشن دسکتاپ */}
-                                    <div className={`hidden md:flex items-center gap-1.5 p-1 rounded-xl border text-xs ${
-                                        isDayMode ? 'bg-slate-200/70 border-slate-300' : 'bg-black/40 border-white/10'
-                                    }`}>
-                                        <span
-                                            className="px-3 py-1 rounded-lg font-bold text-obsidian"
-                                            style={{ backgroundColor: theme.accent }}
-                                        >
-                                            Stage Calculator
-                                        </span>
-                                        <span className={`px-3 py-1 ${isDayMode ? 'text-slate-600' : 'text-slate-400'}`}>Coupon</span>
-                                        <span className={`px-3 py-1 ${isDayMode ? 'text-slate-600' : 'text-slate-400'}`}>Player Card</span>
-                                        <span className={`px-3 py-1 ${isDayMode ? 'text-slate-600' : 'text-slate-400'}`}>Daily Crate</span>
-                                    </div>
-                                </div>
-
-                                {/* محتوای میانی اسکرین‌شات برنامه */}
-                                <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-4 my-auto py-3">
-                                    {/* ستون چپ: باکس خروجی امتیاز */}
-                                    <div
-                                        className={`md:col-span-5 rounded-xl p-4 border flex flex-col justify-between ${
-                                            isDayMode ? 'bg-white/95 shadow-sm' : 'bg-[#12151e]/90'
-                                        }`}
-                                        style={{ borderColor: `${theme.accent}55` }}
-                                    >
-                                        <div className={`flex items-center justify-between text-xs ${
-                                            isDayMode ? 'text-slate-600' : 'text-slate-400'
-                                        }`}>
-                                            <span>امتیاز خام مورد نیاز با ضریب:</span>
-                                            <span
-                                                className="font-mono font-bold px-2 py-0.5 rounded"
-                                                style={{
-                                                    backgroundColor: `${theme.accent}25`,
-                                                    color: isDayMode ? '#0f172a' : theme.accent
-                                                }}
-                                            >
-                                                1.60x RB
-                                            </span>
-                                        </div>
-
-                                        <div className="my-3 text-right">
-                                            <div
-                                                className="text-3xl sm:text-4xl font-black font-mono tracking-tight"
-                                                style={{ color: isDayMode && theme.id === 'default' ? '#059669' : theme.accent }}
-                                            >
-                                                16,875
-                                            </div>
-                                            <div className={`text-xs mt-1 ${isDayMode ? 'text-slate-500' : 'text-slate-400'}`}>
-                                                امتیاز داخل مچ تا تکمیل استیج فعلی
-                                            </div>
-                                        </div>
-
-                                        <div>
-                                            <div className={`flex justify-between text-[11px] mb-1.5 ${
-                                                isDayMode ? 'text-slate-600' : 'text-slate-400'
-                                            }`}>
-                                                <span>پیشرفت استیج: 40%</span>
-                                                <span>حدود 9 دست بازی دیگه</span>
-                                            </div>
-                                            <div className={`w-full h-2.5 rounded-full overflow-hidden p-0.5 ${
-                                                isDayMode ? 'bg-slate-200' : 'bg-black/60'
-                                            }`}>
-                                                <div
-                                                    className="h-full rounded-full transition-all duration-500"
-                                                    style={{ width: '40%', backgroundColor: theme.accent }}
-                                                />
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    {/* ستون راست: پنل اطلاعات استیج و کوپن */}
-                                    <div className={`md:col-span-7 rounded-xl p-4 border flex flex-col justify-between gap-3 ${
-                                        isDayMode ? 'bg-white/95 border-slate-200 shadow-sm' : 'bg-[#12151e]/80 border-white/10'
-                                    }`}>
-                                        <div className="grid grid-cols-2 gap-3 text-right">
-                                            <div className={`p-2.5 rounded-lg border ${
-                                                isDayMode ? 'bg-slate-50 border-slate-200' : 'bg-black/40 border-white/5'
-                                            }`}>
-                                                <div className={`text-[11px] ${isDayMode ? 'text-slate-500' : 'text-slate-400'}`}>
-                                                    سقف امتیاز استیج
-                                                </div>
-                                                <div className={`text-base sm:text-lg font-extrabold font-mono mt-0.5 ${
-                                                    isDayMode ? 'text-slate-900' : 'text-white'
-                                                }`}>
-                                                    {theme.targetScore} <span className="text-xs font-sans text-slate-400">امتیاز</span>
-                                                </div>
-                                            </div>
-                                            <div className={`p-2.5 rounded-lg border ${
-                                                isDayMode ? 'bg-slate-50 border-slate-200' : 'bg-black/40 border-white/5'
-                                            }`}>
-                                                <div className={`text-[11px] ${isDayMode ? 'text-slate-500' : 'text-slate-400'}`}>
-                                                    مود انتخابی
-                                                </div>
-                                                <div className={`text-xs sm:text-sm font-bold mt-1 truncate ${
-                                                    isDayMode ? 'text-slate-900' : 'text-white'
-                                                }`}>
-                                                    {theme.battleMode}
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div className={`p-3 rounded-lg border flex items-center justify-between ${
-                                            isDayMode ? 'bg-slate-50 border-slate-200' : 'bg-black/40 border-white/5'
-                                        }`}>
-                                            <div className="text-right">
-                                                <div className={`text-xs font-bold ${isDayMode ? 'text-slate-900' : 'text-white'}`}>
-                                                    وضعیت کوپن مارکت (Tradeable Coupon)
-                                                </div>
-                                                <div className={`text-[11px] ${isDayMode ? 'text-slate-500' : 'text-slate-400'}`}>
-                                                    نیازمند 750,000 امتیاز کل در طول ایونت
-                                                </div>
-                                            </div>
-                                            <span
-                                                className="px-3 py-1.5 rounded-lg text-xs font-extrabold text-obsidian shrink-0"
-                                                style={{ backgroundColor: theme.accent }}
-                                            >
-                                                در حال محاسبه
-                                            </span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                {/* فوتر راهنمای قرارگیری اسکرین‌شات در مخزن GitHub */}
-                                <div className={`relative z-10 flex items-center justify-between pt-2.5 border-t text-[11px] ${
-                                    isDayMode ? 'border-slate-200 text-slate-600' : 'border-white/10 text-slate-400'
-                                }`}>
-                                    <span className="flex items-center gap-1.5">
-                                        <span className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: theme.accent }}></span>
-                                        <span>پیش‌نمایش رابط کاربری {isDayMode ? 'روز (Day Mode)' : 'شب (Night Mode)'} — تم {theme.label}</span>
-                                    </span>
-                                    <span className="font-mono text-[10px] text-slate-500 hidden sm:inline">
-                                        GitHub File: {activeScreenshotPath}
-                                    </span>
-                                </div>
-                            </div>
-                        )}
-
-                        {/* لایه اسکن‌لاین گیمینگ (فقط در حالت شب) و هاور */}
-                        {!isDayMode && (
-                            <div className="pointer-events-none absolute inset-0 crt-scanlines opacity-25"></div>
-                        )}
-                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                    </div>
-                </div>
-            );
-        };
-
-        /**
-         * کامپوننت کارت امکانات با افکت Spotlight (ردیابی موس) و Tilt سه‌بعدی
-         */
-        const FeatureSpotlightCard = ({ feature, index }) => {
-            const cardRef = useRef(null);
-
-            const handleMouseMove = (e) => {
-                const card = cardRef.current;
-                if (!card) return;
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-
-                card.style.setProperty('--mouse-x', `${x}px`);
-                card.style.setProperty('--mouse-y', `${y}px`);
-
-                // افکت Tilt ملایم سه‌بعدی
-                const centerX = rect.width / 2;
-                const centerY = rect.height / 2;
-                const rotateX = ((y - centerY) / centerY) * -4;
-                const rotateY = ((x - centerX) / centerX) * 4;
-                card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+            const DOWNLOAD_LINKS = {
+                Setup: 'https://github.com/Parthius/XeroCalculatorWT.github.io/releases/download/v2.3.1/Xero.Calculator.Setup.2.3.1.exe',
+                Portable: 'https://github.com/Parthius/XeroCalculatorWT.github.io/releases/download/v2.3.1/Xero-Calculator-Portable-2.3.1.exe'
             };
 
-            const handleMouseLeave = () => {
-                const card = cardRef.current;
-                if (!card) return;
-                card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
-            };
-
-            return (
-                <div
-                    ref={cardRef}
-                    onMouseMove={handleMouseMove}
-                    onMouseLeave={handleMouseLeave}
-                    style={{ transitionDelay: `${index * 60}ms` }}
-                    className="spotlight-card reveal-on-scroll rounded-2xl p-6 flex flex-col justify-between group"
-                >
-                    <div className="relative z-10">
-                        <div className="flex items-center justify-between mb-5">
-                            <div className="w-11 h-11 rounded-xl bg-emeraldneon/15 border border-emeraldneon/30 flex items-center justify-center text-emerald-600 dark:text-emeraldneon group-hover:scale-110 group-hover:bg-emeraldneon group-hover:text-obsidian transition-all duration-300">
-                                <IconSvg d={feature.iconPath} className="w-5 h-5" />
-                            </div>
-                            <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-black/40 px-2.5 py-1 rounded-md border border-slate-200 dark:border-white/5">
-                                {feature.tag}
-                            </span>
-                        </div>
-
-                        <h3 className="text-lg font-extrabold text-slate-900 dark:text-white mb-2.5 group-hover:text-emerald-600 dark:group-hover:text-emeraldneon transition-colors">
-                            {feature.title}
-                        </h3>
-
-                        <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                            {feature.desc}
-                        </p>
-                    </div>
-                </div>
-            );
-        };
-
-        /**
-         * کامپوننت اصلی اپلیکیشن (App)
-         */
-        function App() {
-            const [activeThemeId, setActiveThemeId] = useState('default');
-            const [isDayMode, setIsDayMode] = useState(false);
-            const [lightboxData, setLightboxData] = useState(null);
-            const [toastMessage, setToastMessage] = useState('');
-
-            const activeTheme = THEME_CONFIGS.find((t) => t.id === activeThemeId) || THEME_CONFIGS[0];
-
-            // همگام‌سازی کلاس dark روی تگ html هنگام تغییر حالت روز و شب
-            useEffect(() => {
-                const rootEl = document.documentElement;
-                if (isDayMode) {
-                    rootEl.classList.remove('dark');
-                } else {
-                    rootEl.classList.add('dark');
+            const THEME_CONFIGS = [
+                {
+                    id: 'default',
+                    label: 'Default (اصلی)',
+                    badge: 'DEFAULT EDITION',
+                    accent: '#2ee59d',
+                    secondary: '#10b981',
+                    glow: 'rgba(46, 229, 157, 0.30)',
+                    nightScreenshot: './sc_night.png',
+                    dayScreenshot: './sc_day.png',
+                    motto: 'سریع حساب کن، برگرد تو بتل!',
+                    targetScore: '45,000',
+                    battleMode: 'Realistic Battles (1.60x)'
+                },
+                {
+                    id: 'ussr',
+                    label: 'شوروی (USSR)',
+                    badge: 'USSR THEME',
+                    accent: '#ef4444',
+                    secondary: '#f87171',
+                    glow: 'rgba(239, 68, 68, 0.32)',
+                    nightScreenshot: './sc_ussr_night.png',
+                    dayScreenshot: './sc_ussr_day.png',
+                    motto: 'برای مادرمیهن و ستاره‌های ایونت!',
+                    targetScore: '45,000',
+                    battleMode: 'Ground RB — Rank VII (1.60x)'
+                },
+                {
+                    id: 'usa',
+                    label: 'آمریکا (USA)',
+                    badge: 'USAF / ARMY THEME',
+                    accent: '#3b82f6',
+                    secondary: '#60a5fa',
+                    glow: 'rgba(59, 130, 246, 0.32)',
+                    nightScreenshot: './sc_usa_night.png',
+                    dayScreenshot: './sc_usa_day.png',
+                    motto: 'آزادی یعنی تموم کردن استیج قبل از شام!',
+                    targetScore: '40,000',
+                    battleMode: 'Air Realistic (1.40x)'
+                },
+                {
+                    id: 'germany',
+                    label: 'آلمان (Germany)',
+                    badge: 'BUNDESWEHR / REICH THEME',
+                    accent: '#f59e0b',
+                    secondary: '#fbbf24',
+                    glow: 'rgba(245, 158, 11, 0.30)',
+                    nightScreenshot: './sc_germany_night.png',
+                    dayScreenshot: './sc_germany_day.png',
+                    motto: 'دقت مهندسی آلمانی در محاسبه کوپن‌ها',
+                    targetScore: '45,000',
+                    battleMode: 'Ground RB — Leopard Lineup'
+                },
+                {
+                    id: 'china',
+                    label: 'چین (China)',
+                    badge: 'PLA RED-GOLD THEME',
+                    accent: '#dc2626',
+                    secondary: '#facc15',
+                    glow: 'rgba(220, 38, 38, 0.34)',
+                    nightScreenshot: './sc_china_night.png',
+                    dayScreenshot: './sc_china_day.png',
+                    motto: 'اژدهای سرخ در مسیر فتح تمام استیج‌ها!',
+                    targetScore: '45,000',
+                    battleMode: 'Top Tier Mixed (1.60x)'
                 }
-            }, [isDayMode]);
+            ];
 
-            // بروزرسانی متغیرهای CSS سراسری هنگام تغییر تم
-            useEffect(() => {
-                document.documentElement.style.setProperty('--accent-color', activeTheme.accent);
-                document.documentElement.style.setProperty('--accent-secondary', activeTheme.secondary);
-                document.documentElement.style.setProperty('--accent-glow', activeTheme.glow);
-            }, [activeTheme]);
+            const FEATURES_LIST = [
+                {
+                    id: 'stage-calc',
+                    title: 'محاسبه دقیق امتیاز استیج',
+                    desc: 'فقط امتیاز فعلیت و ضریب مود (AB / RB / SB) رو بزن تا ببینی دقیقاً چند دست دیگه باید بازی کنی.',
+                    tag: 'Stage Tracker',
+                    iconPath: 'M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z'
+                },
+                {
+                    id: 'coupon-calc',
+                    title: 'حساب‌کتاب کوپن قابل فروش',
+                    desc: 'می‌خوای ماشین یا هواپیمای ایونت رو تو مارکت بفروشی؟ با یه کلیک سقف امتیاز کوپن رو دربیار.',
+                    tag: 'Marketplace Coupon',
+                    iconPath: 'M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z'
+                },
+                {
+                    id: 'nation-themes',
+                    title: 'تم اختصاصی ۱۱ کشور بازی',
+                    desc: 'از شوروی و آمریکا گرفته تا آلمان و چین؛ ظاهر برنامه رو با کشور محبوبت ست کن تا چشمات خسته نشه.',
+                    tag: '11 Nation Themes',
+                    iconPath: 'M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01'
+                },
+                {
+                    id: 'player-card',
+                    title: 'کارت وضعیت و آمار پلیر',
+                    desc: 'آمار وین‌ریت، رنک و پیشرفت کلی خودت رو همیشه دم دستت داشته باش بدون اینکه از بازی بیای بیرون.',
+                    tag: 'Player Card',
+                    iconPath: 'M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2'
+                },
+                {
+                    id: 'live-news',
+                    title: 'اخبار زنده و تایمر ایونت‌ها',
+                    desc: 'دیگه هیچ استیجی رو بخاطر فراموش کردن ساعت ریست سرور از دست نده؛ تایمر معکوس همیشه بیداره.',
+                    tag: 'Event Timer',
+                    iconPath: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z'
+                },
+                {
+                    id: 'daily-crate',
+                    title: 'صندوقچه شانس روزانه',
+                    desc: 'وسط خستگی گرایند، روزی یه بار صندوقچه داخل برنامه رو باز کن و جایزه‌های فان و بوستر بگیر!',
+                    tag: 'Daily Lootbox',
+                    iconPath: 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4'
+                }
+            ];
 
-            // فعال‌سازی انیمیشن Scroll Reveal برای تمام بخش‌ها
-            useEffect(() => {
-                const observer = new IntersectionObserver(
-                    (entries) => {
-                        entries.forEach((entry) => {
-                            if (entry.isIntersecting) {
-                                entry.target.classList.add('is-visible');
-                            }
-                        });
+            function IconSvg({ d, className = 'w-5 h-5' }) {
+                return h(
+                    'svg',
+                    {
+                        className,
+                        viewBox: '0 0 24 24',
+                        fill: 'none',
+                        stroke: 'currentColor',
+                        strokeWidth: '2',
+                        strokeLinecap: 'round',
+                        strokeLinejoin: 'round'
                     },
-                    { threshold: 0.12 }
+                    h('path', { d })
                 );
+            }
 
-                const elements = document.querySelectorAll('.reveal-on-scroll');
-                elements.forEach((el) => observer.observe(el));
+            function ThemeScreenshotViewport({ theme, isDayMode, onOpenLightbox }) {
+                const [imgFailed, setImgFailed] = useState(false);
+                const activeScreenshotPath = isDayMode ? theme.dayScreenshot : theme.nightScreenshot;
 
-                return () => observer.disconnect();
-            }, []);
+                useEffect(() => {
+                    setImgFailed(false);
+                }, [theme.id, isDayMode]);
 
-            // بستن مودال بزرگ‌نمایی با کلید Escape
-            useEffect(() => {
-                const handleKeyDown = (e) => {
-                    if (e.key === 'Escape') setLightboxData(null);
+                return h(
+                    'div',
+                    {
+                        key: `${theme.id}-${isDayMode ? 'day' : 'night'}`,
+                        onClick: () => onOpenLightbox(theme, imgFailed, activeScreenshotPath),
+                        role: 'button',
+                        tabIndex: 0,
+                        onKeyDown: (e) => e.key === 'Enter' && onOpenLightbox(theme, imgFailed, activeScreenshotPath),
+                        title: 'برای بزرگ‌نمایی اسکرین‌شات کلیک کنید',
+                        className: `screenshot-enter group relative w-full rounded-2xl overflow-hidden border cursor-zoom-in select-none transition-all duration-300 ${
+                            isDayMode ? 'bg-white' : 'bg-[#0c0e13]'
+                        }`,
+                        style: {
+                            borderColor: `${theme.accent}66`,
+                            boxShadow: isDayMode
+                                ? `0 25px 60px -15px rgba(15, 23, 42, 0.16), 0 0 35px -10px ${theme.glow}`
+                                : `0 25px 70px -15px rgba(0, 0, 0, 0.85), 0 0 45px -10px ${theme.glow}`
+                        }
+                    },
+                    h(
+                        'div',
+                        {
+                            className: `flex items-center justify-between px-4 py-3 border-b transition-colors ${
+                                isDayMode ? 'bg-slate-100 border-slate-200' : 'bg-[#10131a] border-white/10'
+                            }`
+                        },
+                        h(
+                            'div',
+                            { className: 'flex items-center gap-2' },
+                            h('span', { className: 'w-3 h-3 rounded-full bg-[#ff5f56]' }),
+                            h('span', { className: 'w-3 h-3 rounded-full bg-[#ffbd2e]' }),
+                            h('span', { className: 'w-3 h-3 rounded-full bg-[#27c93f]' }),
+                            h(
+                                'span',
+                                {
+                                    className: `mr-2 font-mono text-[11px] hidden sm:inline ${
+                                        isDayMode ? 'text-slate-600' : 'text-slate-400'
+                                    }`
+                                },
+                                `${activeScreenshotPath} (${isDayMode ? 'حالت روز' : 'حالت شب'})`
+                            )
+                        ),
+                        h(
+                            'div',
+                            { className: 'flex items-center gap-2' },
+                            h(
+                                'span',
+                                {
+                                    className: 'text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-md border',
+                                    style: {
+                                        color: isDayMode ? '#0f172a' : theme.accent,
+                                        borderColor: `${theme.accent}55`,
+                                        backgroundColor: `${theme.accent}22`
+                                    }
+                                },
+                                theme.badge
+                            ),
+                            h(
+                                'span',
+                                {
+                                    className: `text-xs transition-colors flex items-center gap-1 px-2 py-0.5 rounded-md ${
+                                        isDayMode
+                                            ? 'text-slate-600 group-hover:text-slate-900 bg-slate-200/80'
+                                            : 'text-slate-400 group-hover:text-white bg-white/5'
+                                    }`
+                                },
+                                h(IconSvg, { d: 'M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7', className: 'w-3.5 h-3.5' }),
+                                h('span', { className: 'hidden sm:inline' }, 'بزرگ‌نمایی')
+                            )
+                        )
+                    ),
+                    h(
+                        'div',
+                        {
+                            className: `relative aspect-[16/9] w-full overflow-hidden ${
+                                isDayMode ? 'bg-slate-50' : 'bg-[#090b10]'
+                            }`
+                        },
+                        !imgFailed
+                            ? h('img', {
+                                  src: activeScreenshotPath,
+                                  alt: `اسکرین‌شات ${isDayMode ? 'روز' : 'شب'} برنامه Xero Calculator — تم ${theme.label}`,
+                                  onError: () => setImgFailed(true),
+                                  className: 'w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]'
+                              })
+                            : h(
+                                  'div',
+                                  {
+                                      className: `w-full h-full p-4 sm:p-7 flex flex-col justify-between relative transition-colors ${
+                                          isDayMode
+                                              ? 'bg-gradient-to-br from-white via-slate-50 to-slate-100'
+                                              : 'bg-gradient-to-br from-[#0d1017] via-[#090b10] to-[#06070a]'
+                                      }`
+                                  },
+                                  h('div', {
+                                      className: `pointer-events-none absolute -top-20 -right-20 w-80 h-80 rounded-full blur-[95px] transition-opacity duration-500 ${
+                                          isDayMode ? 'opacity-20' : 'opacity-35'
+                                      }`,
+                                      style: { backgroundColor: theme.accent }
+                                  }),
+                                  h(
+                                      'div',
+                                      {
+                                          className: `relative z-10 flex flex-wrap items-center justify-between gap-3 border-b pb-3.5 ${
+                                              isDayMode ? 'border-slate-200' : 'border-white/10'
+                                          }`
+                                      },
+                                      h(
+                                          'div',
+                                          { className: 'flex items-center gap-3' },
+                                          h(
+                                              'div',
+                                              {
+                                                  className: 'w-10 h-10 rounded-xl flex items-center justify-center font-black text-obsidian shadow-lg',
+                                                  style: { backgroundColor: theme.accent }
+                                              },
+                                              'X'
+                                          ),
+                                          h(
+                                              'div',
+                                              { className: 'text-right' },
+                                              h(
+                                                  'div',
+                                                  {
+                                                      className: `text-sm sm:text-base font-extrabold flex items-center gap-2 ${
+                                                          isDayMode ? 'text-slate-900' : 'text-white'
+                                                      }`
+                                                  },
+                                                  h('span', null, 'Xero Calculator v2.3.1'),
+                                                  h(
+                                                      'span',
+                                                      {
+                                                          className: 'text-[10px] font-mono px-2 py-0.5 rounded',
+                                                          style: {
+                                                              backgroundColor: `${theme.accent}25`,
+                                                              color: isDayMode ? '#0f172a' : theme.accent
+                                                          }
+                                                      },
+                                                      `${theme.label} • ${isDayMode ? 'Day UI' : 'Night UI'}`
+                                                  )
+                                              ),
+                                              h(
+                                                  'div',
+                                                  { className: `text-xs ${isDayMode ? 'text-slate-600' : 'text-slate-400'}` },
+                                                  theme.motto
+                                              )
+                                          )
+                                      ),
+                                      h(
+                                          'div',
+                                          {
+                                              className: `hidden md:flex items-center gap-1.5 p-1 rounded-xl border text-xs ${
+                                                  isDayMode ? 'bg-slate-200/70 border-slate-300' : 'bg-black/40 border-white/10'
+                                              }`
+                                          },
+                                          h(
+                                              'span',
+                                              {
+                                                  className: 'px-3 py-1 rounded-lg font-bold text-obsidian',
+                                                  style: { backgroundColor: theme.accent }
+                                              },
+                                              'Stage Calculator'
+                                          ),
+                                          h('span', { className: `px-3 py-1 ${isDayMode ? 'text-slate-600' : 'text-slate-400'}` }, 'Coupon'),
+                                          h('span', { className: `px-3 py-1 ${isDayMode ? 'text-slate-600' : 'text-slate-400'}` }, 'Player Card'),
+                                          h('span', { className: `px-3 py-1 ${isDayMode ? 'text-slate-600' : 'text-slate-400'}` }, 'Daily Crate')
+                                      )
+                                  ),
+                                  h(
+                                      'div',
+                                      { className: 'relative z-10 grid grid-cols-1 md:grid-cols-12 gap-4 my-auto py-3' },
+                                      h(
+                                          'div',
+                                          {
+                                              className: `md:col-span-5 rounded-xl p-4 border flex flex-col justify-between ${
+                                                  isDayMode ? 'bg-white/95 shadow-sm' : 'bg-[#12151e]/90'
+                                              }`,
+                                              style: { borderColor: `${theme.accent}55` }
+                                          },
+                                          h(
+                                              'div',
+                                              { className: `flex items-center justify-between text-xs ${isDayMode ? 'text-slate-600' : 'text-slate-400'}` },
+                                              h('span', null, 'امتیاز خام مورد نیاز با ضریب:'),
+                                              h(
+                                                  'span',
+                                                  {
+                                                      className: 'font-mono font-bold px-2 py-0.5 rounded',
+                                                      style: {
+                                                          backgroundColor: `${theme.accent}25`,
+                                                          color: isDayMode ? '#0f172a' : theme.accent
+                                                      }
+                                                  },
+                                                  '1.60x RB'
+                                              )
+                                          ),
+                                          h(
+                                              'div',
+                                              { className: 'my-3 text-right' },
+                                              h(
+                                                  'div',
+                                                  {
+                                                      className: 'text-3xl sm:text-4xl font-black font-mono tracking-tight',
+                                                      style: { color: isDayMode && theme.id === 'default' ? '#059669' : theme.accent }
+                                                  },
+                                                  '16,875'
+                                              ),
+                                              h(
+                                                  'div',
+                                                  { className: `text-xs mt-1 ${isDayMode ? 'text-slate-500' : 'text-slate-400'}` },
+                                                  'امتیاز داخل مچ تا تکمیل استیج فعلی'
+                                              )
+                                          ),
+                                          h(
+                                              'div',
+                                              null,
+                                              h(
+                                                  'div',
+                                                  { className: `flex justify-between text-[11px] mb-1.5 ${isDayMode ? 'text-slate-600' : 'text-slate-400'}` },
+                                                  h('span', null, 'پیشرفت استیج: 40%'),
+                                                  h('span', null, 'حدود 9 دست بازی دیگه')
+                                              ),
+                                              h(
+                                                  'div',
+                                                  { className: `w-full h-2.5 rounded-full overflow-hidden p-0.5 ${isDayMode ? 'bg-slate-200' : 'bg-black/60'}` },
+                                                  h('div', {
+                                                      className: 'h-full rounded-full transition-all duration-500',
+                                                      style: { width: '40%', backgroundColor: theme.accent }
+                                                  })
+                                              )
+                                          )
+                                      ),
+                                      h(
+                                          'div',
+                                          {
+                                              className: `md:col-span-7 rounded-xl p-4 border flex flex-col justify-between gap-3 ${
+                                                  isDayMode ? 'bg-white/95 border-slate-200 shadow-sm' : 'bg-[#12151e]/80 border-white/10'
+                                              }`
+                                          },
+                                          h(
+                                              'div',
+                                              { className: 'grid grid-cols-2 gap-3 text-right' },
+                                              h(
+                                                  'div',
+                                                  { className: `p-2.5 rounded-lg border ${isDayMode ? 'bg-slate-50 border-slate-200' : 'bg-black/40 border-white/5'}` },
+                                                  h('div', { className: `text-[11px] ${isDayMode ? 'text-slate-500' : 'text-slate-400'}` }, 'سقف امتیاز استیج'),
+                                                  h(
+                                                      'div',
+                                                      { className: `text-base sm:text-lg font-extrabold font-mono mt-0.5 ${isDayMode ? 'text-slate-900' : 'text-white'}` },
+                                                      theme.targetScore,
+                                                      ' ',
+                                                      h('span', { className: 'text-xs font-sans text-slate-400' }, 'امتیاز')
+                                                  )
+                                              ),
+                                              h(
+                                                  'div',
+                                                  { className: `p-2.5 rounded-lg border ${isDayMode ? 'bg-slate-50 border-slate-200' : 'bg-black/40 border-white/5'}` },
+                                                  h('div', { className: `text-[11px] ${isDayMode ? 'text-slate-500' : 'text-slate-400'}` }, 'مود انتخابی'),
+                                                  h(
+                                                      'div',
+                                                      { className: `text-xs sm:text-sm font-bold mt-1 truncate ${isDayMode ? 'text-slate-900' : 'text-white'}` },
+                                                      theme.battleMode
+                                                  )
+                                              )
+                                          ),
+                                          h(
+                                              'div',
+                                              { className: `p-3 rounded-lg border flex items-center justify-between ${isDayMode ? 'bg-slate-50 border-slate-200' : 'bg-black/40 border-white/5'}` },
+                                              h(
+                                                  'div',
+                                                  { className: 'text-right' },
+                                                  h('div', { className: `text-xs font-bold ${isDayMode ? 'text-slate-900' : 'text-white'}` }, 'وضعیت کوپن مارکت (Tradeable Coupon)'),
+                                                  h('div', { className: `text-[11px] ${isDayMode ? 'text-slate-500' : 'text-slate-400'}` }, 'نیازمند 750,000 امتیاز کل در طول ایونت')
+                                              ),
+                                              h(
+                                                  'span',
+                                                  {
+                                                      className: 'px-3 py-1.5 rounded-lg text-xs font-extrabold text-obsidian shrink-0',
+                                                      style: { backgroundColor: theme.accent }
+                                                  },
+                                                  'در حال محاسبه'
+                                              )
+                                          )
+                                      )
+                                  ),
+                                  h(
+                                      'div',
+                                      {
+                                          className: `relative z-10 flex items-center justify-between pt-2.5 border-t text-[11px] ${
+                                              isDayMode ? 'border-slate-200 text-slate-600' : 'border-white/10 text-slate-400'
+                                          }`
+                                      },
+                                      h(
+                                          'span',
+                                          { className: 'flex items-center gap-1.5' },
+                                          h('span', { className: 'w-2 h-2 rounded-full animate-pulse', style: { backgroundColor: theme.accent } }),
+                                          h('span', null, `پیش‌نمایش رابط کاربری ${isDayMode ? 'روز (Day Mode)' : 'شب (Night Mode)'} — تم ${theme.label}`)
+                                      ),
+                                      h('span', { className: 'font-mono text-[10px] text-slate-500 hidden sm:inline' }, `GitHub File: ${activeScreenshotPath}`)
+                                  )
+                              ),
+                        !isDayMode && h('div', { className: 'pointer-events-none absolute inset-0 crt-scanlines opacity-25' }),
+                        h('div', { className: 'pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300' })
+                    )
+                );
+            }
+
+            function FeatureSpotlightCard({ feature, index }) {
+                const cardRef = useRef(null);
+
+                const handleMouseMove = (e) => {
+                    const card = cardRef.current;
+                    if (!card) return;
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    card.style.setProperty('--mouse-x', `${x}px`);
+                    card.style.setProperty('--mouse-y', `${y}px`);
+                    const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -4;
+                    const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 4;
+                    card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
                 };
-                window.addEventListener('keydown', handleKeyDown);
-                return () => window.removeEventListener('keydown', handleKeyDown);
-            }, []);
 
-            const showNotification = useCallback((msg) => {
-                setToastMessage(msg);
-                setTimeout(() => {
-                    setToastMessage('');
-                }, 4000);
-            }, []);
+                const handleMouseLeave = () => {
+                    const card = cardRef.current;
+                    if (!card) return;
+                    card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+                };
 
-            const handleDownloadClick = (edition) => {
-                const fileName = edition === 'Setup'
-                    ? 'XeroCalculator-v2.3.1-Setup-win64.exe'
-                    : 'XeroCalculator-v2.3.1-Portable-win64.zip';
-                showNotification(`در حال آماده‌سازی فایل ${fileName} از GitHub Releases...`);
-            };
+                return h(
+                    'div',
+                    {
+                        ref: cardRef,
+                        onMouseMove: handleMouseMove,
+                        onMouseLeave: handleMouseLeave,
+                        style: { transitionDelay: `${index * 60}ms` },
+                        className: 'spotlight-card reveal-on-scroll rounded-2xl p-6 flex flex-col justify-between group'
+                    },
+                    h(
+                        'div',
+                        { className: 'relative z-10' },
+                        h(
+                            'div',
+                            { className: 'flex items-center justify-between mb-5' },
+                            h(
+                                'div',
+                                { className: 'w-11 h-11 rounded-xl bg-emeraldneon/15 border border-emeraldneon/30 flex items-center justify-center text-emerald-600 dark:text-emeraldneon group-hover:scale-110 group-hover:bg-emeraldneon group-hover:text-obsidian transition-all duration-300' },
+                                h(IconSvg, { d: feature.iconPath, className: 'w-5 h-5' })
+                            ),
+                            h(
+                                'span',
+                                { className: 'font-mono text-[11px] text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-black/40 px-2.5 py-1 rounded-md border border-slate-200 dark:border-white/5' },
+                                feature.tag
+                            )
+                        ),
+                        h(
+                            'h3',
+                            { className: 'text-lg font-extrabold text-slate-900 dark:text-white mb-2.5 group-hover:text-emerald-600 dark:group-hover:text-emeraldneon transition-colors' },
+                            feature.title
+                        ),
+                        h('p', { className: 'text-sm text-slate-600 dark:text-slate-400 leading-relaxed' }, feature.desc)
+                    )
+                );
+            }
 
-            return (
-                <div className="min-h-screen flex flex-col justify-between relative">
-                    {/* هاله نورانی ملایم در پس‌زمینه (بدون رادار) */}
-                    <div className="pointer-events-none fixed inset-0 overflow-hidden -z-10">
-                        <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[540px] h-[260px] bg-emeraldneon/10 blur-[130px] rounded-full animate-pulse-glow"></div>
-                    </div>
+            function App() {
+                const [activeThemeId, setActiveThemeId] = useState('default');
+                const [isDayMode, setIsDayMode] = useState(false);
+                const [lightboxData, setLightboxData] = useState(null);
+                const [toastMessage, setToastMessage] = useState('');
 
-                    {/* نوار ناوبری شیشه‌ای (Header) */}
-                    <header className="sticky top-0 z-40 glass-header border-b border-slate-200 dark:border-cardborder/80">
-                        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-                            {/* لوگو اختصاصی شما (logo.png در کنار index.html) */}
-                            <a href="#" className="flex items-center gap-3 group">
-                                <div className="w-10 h-10 rounded-xl bg-white dark:bg-cardbg border border-emeraldneon/50 flex items-center justify-center overflow-hidden shadow-[0_0_15px_rgba(46,229,157,0.2)] group-hover:border-emeraldneon group-hover:scale-105 transition-all">
-                                    <img
-                                        src="./logo.png"
-                                        alt="Xero Calculator Logo"
-                                        className="w-full h-full object-contain p-1"
-                                        onError={(e) => {
+                const activeTheme = THEME_CONFIGS.find((t) => t.id === activeThemeId) || THEME_CONFIGS[0];
+
+                useEffect(() => {
+                    const rootEl = document.documentElement;
+                    if (isDayMode) rootEl.classList.remove('dark');
+                    else rootEl.classList.add('dark');
+                }, [isDayMode]);
+
+                useEffect(() => {
+                    document.documentElement.style.setProperty('--accent-color', activeTheme.accent);
+                    document.documentElement.style.setProperty('--accent-secondary', activeTheme.secondary);
+                    document.documentElement.style.setProperty('--accent-glow', activeTheme.glow);
+                }, [activeTheme]);
+
+                useEffect(() => {
+                    const observer = new IntersectionObserver(
+                        (entries) => {
+                            entries.forEach((entry) => {
+                                if (entry.isIntersecting) entry.target.classList.add('is-visible');
+                            });
+                        },
+                        { threshold: 0.12 }
+                    );
+                    document.querySelectorAll('.reveal-on-scroll').forEach((el) => observer.observe(el));
+                    return () => observer.disconnect();
+                }, []);
+
+                useEffect(() => {
+                    const handleKeyDown = (e) => {
+                        if (e.key === 'Escape') setLightboxData(null);
+                    };
+                    window.addEventListener('keydown', handleKeyDown);
+                    return () => window.removeEventListener('keydown', handleKeyDown);
+                }, []);
+
+                const showNotification = useCallback((msg) => {
+                    setToastMessage(msg);
+                    setTimeout(() => setToastMessage(''), 4000);
+                }, []);
+
+                const handleDownloadClick = (edition) => {
+                    const fileName = edition === 'Setup'
+                        ? 'Xero.Calculator.Setup.2.3.1.exe'
+                        : 'Xero-Calculator-Portable-2.3.1.exe';
+                    showNotification(`در حال دانلود فایل ${fileName} از GitHub Releases...`);
+                };
+
+                return h(
+                    'div',
+                    { className: 'min-h-screen flex flex-col justify-between relative' },
+                    h(
+                        'div',
+                        { className: 'pointer-events-none fixed inset-0 overflow-hidden -z-10' },
+                        h('div', { className: 'absolute top-10 left-1/2 -translate-x-1/2 w-[540px] h-[260px] bg-emeraldneon/10 blur-[130px] rounded-full animate-pulse-glow' })
+                    ),
+                    h(
+                        'header',
+                        { className: 'sticky top-0 z-40 glass-header border-b border-slate-200 dark:border-cardborder/80' },
+                        h(
+                            'div',
+                            { className: 'max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between' },
+                            h(
+                                'a',
+                                { href: '#', className: 'flex items-center gap-3 group' },
+                                h(
+                                    'div',
+                                    { className: 'w-10 h-10 rounded-xl bg-white dark:bg-cardbg border border-emeraldneon/50 flex items-center justify-center overflow-hidden shadow-[0_0_15px_rgba(46,229,157,0.2)] group-hover:border-emeraldneon group-hover:scale-105 transition-all' },
+                                    h('img', {
+                                        src: './logo.png',
+                                        alt: 'Xero Calculator Logo',
+                                        className: 'w-full h-full object-contain p-1',
+                                        onError: (e) => {
                                             e.currentTarget.style.display = 'none';
                                             if (e.currentTarget.nextElementSibling) {
                                                 e.currentTarget.nextElementSibling.style.display = 'block';
                                             }
-                                        }}
-                                    />
-                                    <svg style={{ display: 'none' }} className="w-5 h-5 text-emerald-600 dark:text-emeraldneon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                        <path d="M18 6 6 18" />
-                                        <path d="m6 6 12 12" />
-                                        <circle cx="12" cy="12" r="9" strokeOpacity="0.35" strokeWidth="1.5" />
-                                    </svg>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                    <span className="font-black text-lg tracking-tight text-slate-900 dark:text-white">
-                                        Xero <span className="text-emerald-600 dark:text-emeraldneon">Calculator</span>
-                                    </span>
-                                    <span className="hidden sm:inline-block font-mono text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-cardbg text-emerald-700 dark:text-emeraldneon border border-emeraldneon/30">
-                                        v2.3.1
-                                    </span>
-                                </div>
-                            </a>
-
-                            {/* منوی ناوبری */}
-                            <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-400">
-                                <a href="#screenshots" className="hover:text-slate-900 dark:hover:text-white transition-colors">اسکرین‌شات تم‌ها</a>
-                                <a href="#features" className="hover:text-slate-900 dark:hover:text-white transition-colors">امکانات</a>
-                                <a href="#download" className="hover:text-slate-900 dark:hover:text-white transition-colors">دانلود</a>
-                                <a href="#github-arch" className="hover:text-slate-900 dark:hover:text-white transition-colors">ساختار پروژه</a>
-                            </nav>
-
-                            {/* کنترل حالت روز/شب و دکمه‌های سریع */}
-                            <div className="flex items-center gap-2">
-                                {/* سوییچ تغییر حالت روز و شب */}
-                                <button
-                                    onClick={() => setIsDayMode((prev) => !prev)}
-                                    aria-label="تغییر حالت روز و شب"
-                                    title={isDayMode ? 'تغییر به حالت شب (sc_night.png)' : 'تغییر به حالت روز (sc_day.png)'}
-                                    className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-cardbg dark:hover:bg-cardborder text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-cardborder transition-all cursor-pointer"
-                                >
-                                    {isDayMode ? (
-                                        <>
-                                            <svg className="w-4 h-4 text-indigo-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-                                            </svg>
-                                            <span className="hidden sm:inline">شب</span>
-                                        </>
-                                    ) : (
-                                        <>
-                                            <svg className="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                                <circle cx="12" cy="12" r="5" />
-                                                <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
-                                            </svg>
-                                            <span className="hidden sm:inline">روز</span>
-                                        </>
-                                    )}
-                                </button>
-
-                                <a
-                                    href="#download"
-                                    className="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-cardbg dark:hover:bg-cardborder text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-cardborder transition-all"
-                                >
-                                    <span>Portable</span>
-                                </a>
-                                <a
-                                    href="#download"
-                                    className="inline-flex items-center gap-1.5 text-xs font-extrabold px-4 py-2 rounded-xl bg-emeraldneon hover:brightness-110 text-obsidian shadow-[0_0_20px_rgba(46,229,157,0.3)] transition-all"
-                                >
-                                    <IconSvg d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" className="w-3.5 h-3.5" />
-                                    <span>دانلود Setup</span>
-                                </a>
-                            </div>
-                        </div>
-                    </header>
-
-                    <main className="flex-grow">
-                        {/* ================= بخش ۱: HERO SECTION ================= */}
-                        <section className="pt-16 pb-16 sm:pt-24 sm:pb-24 px-4 sm:px-6 relative">
-                            <div className="max-w-4xl mx-auto text-center">
-                                {/* بج گیت‌هاب و وضعیت نسخه */}
-                                <div className="animate-stagger-1 inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 dark:bg-cardbg/90 border border-slate-200 dark:border-cardborder text-xs font-medium text-slate-700 dark:text-slate-300 mb-7 shadow-lg">
-                                    <span className="w-2 h-2 rounded-full bg-emeraldneon animate-ping"></span>
-                                    <span>دستیار دسکتاپ رایگان برای پلیرهای War Thunder</span>
-                                    <span className="hidden sm:inline font-mono text-[11px] text-emerald-600 dark:text-emeraldneon border-r border-slate-200 dark:border-cardborder pr-2.5">
-                                        Open-Source (maybe)
-                                    </span>
-                                </div>
-
-                                {/* تیتر اصلی */}
-                                <h1 className="animate-stagger-2 text-3xl sm:text-5xl md:text-6xl font-black text-slate-900 dark:text-white leading-tight mb-6 tracking-tight">
-                                    دیگه وسط گراینـد، <br className="hidden sm:block" />
-                                    <span className="text-emerald-600 dark:text-emeraldneon drop-shadow-[0_0_25px_rgba(46,229,157,0.28)]">
-                                        حساب‌کتاب نکن!
-                                    </span>
-                                </h1>
-
-                                {/* توضیحات کوتاه و خودمونی */}
-                                <p className="animate-stagger-3 text-base sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed font-normal mb-10">
-                                    یه ماشین‌حساب ساده و سریع برای وقتایی که حوصله نداری حساب کنی چقدر باید تو{' '}
-                                    <span className="text-slate-900 dark:text-white font-bold">War Thunder</span> گراینـد کنی تا جایزه استیج یا کوپن قابل فروش بگیری.
-                                </p>
-
-                                {/* دکمه‌های دانلود اصلی */}
-                                <div className="animate-stagger-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-                                    <button
-                                        onClick={() => handleDownloadClick('Setup')}
-                                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-emeraldneon hover:brightness-110 hover:-translate-y-0.5 text-obsidian font-extrabold text-base shadow-[0_0_35px_rgba(46,229,157,0.35)] transition-all cursor-pointer"
-                                    >
-                                        <IconSvg d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" className="w-5 h-5" />
-                                        <span>دانلود نسخه نصبی (Setup)</span>
-                                    </button>
-
-                                    <button
-                                        onClick={() => handleDownloadClick('Portable')}
-                                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-white hover:bg-slate-100 dark:bg-cardbg dark:hover:bg-cardborder hover:-translate-y-0.5 text-slate-900 dark:text-white font-bold text-base border border-slate-200 dark:border-cardborder transition-all cursor-pointer shadow-sm"
-                                    >
-                                        <IconSvg d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" className="w-5 h-5 text-emerald-600 dark:text-emeraldneon" />
-                                        <span>نسخه پرتابل (Portable)</span>
-                                    </button>
-                                </div>
-
-                                {/* ریزاطلاعات */}
-                                <div className="animate-stagger-4 mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-500 dark:text-slate-400">
-                                    <span className="flex items-center gap-1.5">
-                                        <span className="w-1.5 h-1.5 rounded-full bg-emeraldneon"></span>
-                                        ویندوز 10 و 11 (64-bit)
-                                    </span>
-                                    <span className="flex items-center gap-1.5">
-                                        <span className="w-1.5 h-1.5 rounded-full bg-emeraldneon"></span>
-                                        اجرای سبک کنار بازی بدون افت FPS
-                                    </span>
-                                    <span className="flex items-center gap-1.5">
-                                        <span className="w-1.5 h-1.5 rounded-full bg-emeraldneon"></span>
-                                        ساخته شده توسط <strong className="text-slate-900 dark:text-white">Parthius</strong>
-                                    </span>
-                                </div>
-                            </div>
-                        </section>
-
-                        {/* ================= بخش ۲: SCREENSHOT SHOWCASE ================= */}
-                        <section id="screenshots" className="py-14 px-4 sm:px-6 reveal-on-scroll relative">
-                            {/* نور محیطی پویا که با تغییر تم کشور تغییر رنگ می‌دهد */}
-                            <div
-                                className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[85%] max-w-3xl h-72 blur-[130px] rounded-full -z-10 transition-colors duration-500"
-                                style={{ backgroundColor: activeTheme.glow }}
-                            />
-
-                            <div className="max-w-5xl mx-auto">
-                                <div className="text-center mb-9">
-                                    <span className="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emeraldneon block mb-2">
-                                        NATION THEMES & DAY/NIGHT SHOWCASE
-                                    </span>
-                                    <h2 className="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white mb-3">
-                                        با تم کشور محبوبت گراینـد کن
-                                    </h2>
-                                    <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
-                                        با کلیک روی هر تم و تغییر حالت روز/شب، فایل تصویر اختصاصی همون تم لود میشه
-                                    </p>
-                                </div>
-
-                                {/* نوار انتخاب حالت روز/شب + تم کشورها */}
-                                <div className="flex flex-col items-center gap-4 mb-8">
-                                    {/* دکمه دوتایی روز و شب برای اسکرین‌شات‌ها */}
-                                    <div className="inline-flex items-center p-1.5 rounded-2xl bg-white dark:bg-cardbg border border-slate-200 dark:border-cardborder shadow-sm">
-                                        <button
-                                            onClick={() => setIsDayMode(false)}
-                                            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
-                                                !isDayMode
-                                                    ? 'bg-emeraldneon text-obsidian shadow-md'
-                                                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                                            }`}
-                                        >
-                                            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-                                            </svg>
-                                            <span>حالت شب (Night)</span>
-                                        </button>
-                                        <button
-                                            onClick={() => setIsDayMode(true)}
-                                            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
-                                                isDayMode
-                                                    ? 'bg-emeraldneon text-obsidian shadow-md'
-                                                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                                            }`}
-                                        >
-                                            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                                <circle cx="12" cy="12" r="5" />
-                                                <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
-                                            </svg>
-                                            <span>حالت روز (Day)</span>
-                                        </button>
-                                    </div>
-
-                                    {/* دکمه‌های انتخاب تم کشورها (Default, USSR, USA, Germany, China) */}
-                                    <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
-                                        {THEME_CONFIGS.map((theme) => {
+                                        }
+                                    }),
+                                    h(IconSvg, { d: 'M18 6 6 18M6 6l12 12', className: 'w-5 h-5 text-emerald-600 dark:text-emeraldneon hidden' })
+                                ),
+                                h(
+                                    'div',
+                                    { className: 'flex items-center gap-2' },
+                                    h(
+                                        'span',
+                                        { className: 'font-black text-lg tracking-tight text-slate-900 dark:text-white' },
+                                        'Xero ',
+                                        h('span', { className: 'text-emerald-600 dark:text-emeraldneon' }, 'Calculator')
+                                    ),
+                                    h(
+                                        'span',
+                                        { className: 'hidden sm:inline-block font-mono text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-cardbg text-emerald-700 dark:text-emeraldneon border border-emeraldneon/30' },
+                                        'v2.3.1'
+                                    )
+                                )
+                            ),
+                            h(
+                                'nav',
+                                { className: 'hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-400' },
+                                h('a', { href: '#screenshots', className: 'hover:text-slate-900 dark:hover:text-white transition-colors' }, 'اسکرین‌شات تم‌ها'),
+                                h('a', { href: '#features', className: 'hover:text-slate-900 dark:hover:text-white transition-colors' }, 'امکانات'),
+                                h('a', { href: '#download', className: 'hover:text-slate-900 dark:hover:text-white transition-colors' }, 'دانلود'),
+                                h('a', { href: '#github-arch', className: 'hover:text-slate-900 dark:hover:text-white transition-colors' }, 'ساختار پروژه')
+                            ),
+                            h(
+                                'div',
+                                { className: 'flex items-center gap-2' },
+                                h(
+                                    'button',
+                                    {
+                                        onClick: () => setIsDayMode((prev) => !prev),
+                                        'aria-label': 'تغییر حالت روز و شب',
+                                        className: 'inline-flex items-center gap-1.5 text-xs font-bold px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-cardbg dark:hover:bg-cardborder text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-cardborder transition-all cursor-pointer'
+                                    },
+                                    h(IconSvg, {
+                                        d: isDayMode
+                                            ? 'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'
+                                            : 'M12 3v2m0 14v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M3 12h2m14 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41',
+                                        className: `w-4 h-4 ${isDayMode ? 'text-indigo-500' : 'text-amber-400'}`
+                                    }),
+                                    h('span', { className: 'hidden sm:inline' }, isDayMode ? 'شب' : 'روز')
+                                ),
+                                h(
+                                    'a',
+                                    {
+                                        href: DOWNLOAD_LINKS.Portable,
+                                        download: true,
+                                        onClick: () => handleDownloadClick('Portable'),
+                                        className: 'hidden sm:inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-cardbg dark:hover:bg-cardborder text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-cardborder transition-all'
+                                    },
+                                    'Portable'
+                                ),
+                                h(
+                                    'a',
+                                    {
+                                        href: DOWNLOAD_LINKS.Setup,
+                                        download: true,
+                                        onClick: () => handleDownloadClick('Setup'),
+                                        className: 'inline-flex items-center gap-1.5 text-xs font-extrabold px-4 py-2 rounded-xl bg-emeraldneon hover:brightness-110 text-obsidian shadow-[0_0_20px_rgba(46,229,157,0.3)] transition-all'
+                                    },
+                                    h(IconSvg, { d: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3', className: 'w-3.5 h-3.5' }),
+                                    h('span', null, 'دانلود Setup')
+                                )
+                            )
+                        )
+                    ),
+                    h(
+                        'main',
+                        { className: 'flex-grow' },
+                        h(
+                            'section',
+                            { className: 'pt-16 pb-16 sm:pt-24 sm:pb-24 px-4 sm:px-6 relative' },
+                            h(
+                                'div',
+                                { className: 'max-w-4xl mx-auto text-center' },
+                                h(
+                                    'div',
+                                    { className: 'animate-stagger-1 inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 dark:bg-cardbg/90 border border-slate-200 dark:border-cardborder text-xs font-medium text-slate-700 dark:text-slate-300 mb-7 shadow-lg' },
+                                    h('span', { className: 'w-2 h-2 rounded-full bg-emeraldneon animate-ping' }),
+                                    h('span', null, 'دستیار دسکتاپ رایگان برای پلیرهای War Thunder'),
+                                    h('span', { className: 'hidden sm:inline font-mono text-[11px] text-emerald-600 dark:text-emeraldneon border-r border-slate-200 dark:border-cardborder pr-2.5' }, 'Open-Source (maybe)')
+                                ),
+                                h(
+                                    'h1',
+                                    { className: 'animate-stagger-2 text-3xl sm:text-5xl md:text-6xl font-black text-slate-900 dark:text-white leading-tight mb-6 tracking-tight' },
+                                    'دیگه وسط گراینـد، ',
+                                    h('br', { className: 'hidden sm:block' }),
+                                    h('span', { className: 'text-emerald-600 dark:text-emeraldneon drop-shadow-[0_0_25px_rgba(46,229,157,0.28)]' }, 'حساب‌کتاب نکن!')
+                                ),
+                                h(
+                                    'p',
+                                    { className: 'animate-stagger-3 text-base sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed font-normal mb-10' },
+                                    'یه ماشین‌حساب ساده و سریع برای وقتایی که حوصله نداری حساب کنی چقدر باید تو ',
+                                    h('span', { className: 'text-slate-900 dark:text-white font-bold' }, 'War Thunder'),
+                                    ' گراینـد کنی تا جایزه استیج یا کوپن قابل فروش بگیری.'
+                                ),
+                                h(
+                                    'div',
+                                    { className: 'animate-stagger-4 flex flex-col sm:flex-row items-center justify-center gap-4' },
+                                    h(
+                                        'a',
+                                        {
+                                            href: DOWNLOAD_LINKS.Setup,
+                                            download: true,
+                                            onClick: () => handleDownloadClick('Setup'),
+                                            className: 'w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-emeraldneon hover:brightness-110 hover:-translate-y-0.5 text-obsidian font-extrabold text-base shadow-[0_0_35px_rgba(46,229,157,0.35)] transition-all cursor-pointer'
+                                        },
+                                        h(IconSvg, { d: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3', className: 'w-5 h-5' }),
+                                        h('span', null, 'دانلود نسخه نصبی (Setup)')
+                                    ),
+                                    h(
+                                        'a',
+                                        {
+                                            href: DOWNLOAD_LINKS.Portable,
+                                            download: true,
+                                            onClick: () => handleDownloadClick('Portable'),
+                                            className: 'w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-white hover:bg-slate-100 dark:bg-cardbg dark:hover:bg-cardborder hover:-translate-y-0.5 text-slate-900 dark:text-white font-bold text-base border border-slate-200 dark:border-cardborder transition-all cursor-pointer shadow-sm'
+                                        },
+                                        h(IconSvg, { d: 'M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z', className: 'w-5 h-5 text-emerald-600 dark:text-emeraldneon' }),
+                                        h('span', null, 'نسخه پرتابل (Portable)')
+                                    )
+                                )
+                            )
+                        ),
+                        h(
+                            'section',
+                            { id: 'screenshots', className: 'py-14 px-4 sm:px-6 reveal-on-scroll relative' },
+                            h('div', {
+                                className: 'pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[85%] max-w-3xl h-72 blur-[130px] rounded-full -z-10 transition-colors duration-500',
+                                style: { backgroundColor: activeTheme.glow }
+                            }),
+                            h(
+                                'div',
+                                { className: 'max-w-5xl mx-auto' },
+                                h(
+                                    'div',
+                                    { className: 'text-center mb-9' },
+                                    h('span', { className: 'font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emeraldneon block mb-2' }, 'NATION THEMES & DAY/NIGHT SHOWCASE'),
+                                    h('h2', { className: 'text-2xl sm:text-4xl font-black text-slate-900 dark:text-white mb-3' }, 'با تم کشور محبوبت گراینـد کن'),
+                                    h('p', { className: 'text-sm sm:text-base text-slate-600 dark:text-slate-400' }, 'با کلیک روی هر تم و تغییر حالت روز/شب، فایل تصویر اختصاصی همون تم لود میشه')
+                                ),
+                                h(
+                                    'div',
+                                    { className: 'flex flex-col items-center gap-4 mb-8' },
+                                    h(
+                                        'div',
+                                        { className: 'inline-flex items-center p-1.5 rounded-2xl bg-white dark:bg-cardbg border border-slate-200 dark:border-cardborder shadow-sm' },
+                                        h(
+                                            'button',
+                                            {
+                                                onClick: () => setIsDayMode(false),
+                                                className: `px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
+                                                    !isDayMode ? 'bg-emeraldneon text-obsidian shadow-md' : 'text-slate-600 dark:text-slate-400'
+                                                }`
+                                            },
+                                            'حالت شب (Night)'
+                                        ),
+                                        h(
+                                            'button',
+                                            {
+                                                onClick: () => setIsDayMode(true),
+                                                className: `px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
+                                                    isDayMode ? 'bg-emeraldneon text-obsidian shadow-md' : 'text-slate-600 dark:text-slate-400'
+                                                }`
+                                            },
+                                            'حالت روز (Day)'
+                                        )
+                                    ),
+                                    h(
+                                        'div',
+                                        { className: 'flex flex-wrap items-center justify-center gap-2.5 sm:gap-3' },
+                                        THEME_CONFIGS.map((theme) => {
                                             const isSelected = theme.id === activeThemeId;
-                                            return (
-                                                <button
-                                                    key={theme.id}
-                                                    onClick={() => setActiveThemeId(theme.id)}
-                                                    className={`px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-2.5 border transition-all duration-300 cursor-pointer ${
+                                            return h(
+                                                'button',
+                                                {
+                                                    key: theme.id,
+                                                    onClick: () => setActiveThemeId(theme.id),
+                                                    className: `px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-2.5 border transition-all duration-300 cursor-pointer ${
                                                         isSelected
                                                             ? 'bg-white dark:bg-cardbg text-slate-900 dark:text-white scale-105 shadow-lg'
-                                                            : 'bg-white/70 dark:bg-cardbg/60 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-cardborder hover:text-slate-900 dark:hover:text-white hover:border-slate-400 dark:hover:border-slate-600'
-                                                    }`}
-                                                    style={{
+                                                            : 'bg-white/70 dark:bg-cardbg/60 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-cardborder'
+                                                    }`,
+                                                    style: {
                                                         borderColor: isSelected ? theme.accent : undefined,
                                                         boxShadow: isSelected ? `0 0 22px -4px ${theme.glow}` : undefined
-                                                    }}
-                                                >
-                                                    <span
-                                                        className="w-3 h-3 rounded-full shrink-0 transition-transform duration-300"
-                                                        style={{
-                                                            backgroundColor: theme.accent,
-                                                            boxShadow: isSelected ? `0 0 10px ${theme.accent}` : 'none'
-                                                        }}
-                                                    />
-                                                    <span>{theme.label}</span>
-                                                </button>
+                                                    }
+                                                },
+                                                h('span', {
+                                                    className: 'w-3 h-3 rounded-full shrink-0',
+                                                    style: { backgroundColor: theme.accent }
+                                                }),
+                                                h('span', null, theme.label)
                                             );
-                                        })}
-                                    </div>
-                                </div>
-
-                                {/* قاب نمایش اسکرین‌شات */}
-                                <ThemeScreenshotViewport
-                                    theme={activeTheme}
-                                    isDayMode={isDayMode}
-                                    onOpenLightbox={(themeObj, isFallback, filePath) =>
+                                        })
+                                    )
+                                ),
+                                h(ThemeScreenshotViewport, {
+                                    theme: activeTheme,
+                                    isDayMode,
+                                    onOpenLightbox: (themeObj, isFallback, filePath) =>
                                         setLightboxData({ theme: themeObj, isFallback, filePath, isDayMode })
-                                    }
-                                />
-                            </div>
-                        </section>
-
-                        {/* ================= بخش ۳: FEATURES GRID (WITH SPOTLIGHT & 3D TILT) ================= */}
-                        <section id="features" className="py-16 sm:py-24 px-4 sm:px-6">
-                            <div className="max-w-6xl mx-auto">
-                                <div className="text-center mb-12 reveal-on-scroll">
-                                    <span className="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emeraldneon block mb-2">
-                                        BUILT FOR GRINDERS
-                                    </span>
-                                    <h2 className="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white mb-3">
-                                        همه چی برای یه ایونت بی‌دردسر
-                                    </h2>
-                                    <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-xl mx-auto">
-                                        بدون شلوغ‌بازی و تبلیغات؛ دقیقاً همون ابزارهایی که وسط ایونت‌های War Thunder لازمت میشه
-                                    </p>
-                                </div>
-
-                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                                    {FEATURES_LIST.map((feat, idx) => (
-                                        <FeatureSpotlightCard key={feat.id} feature={feat} index={idx} />
-                                    ))}
-                                </div>
-                            </div>
-                        </section>
-
-                        {/* ================= بخش ۴: DOWNLOAD SECTION (WITH SHIMMER EFFECT) ================= */}
-                        <section id="download" className="py-16 px-4 sm:px-6 reveal-on-scroll">
-                            <div className="max-w-5xl mx-auto">
-                                <div className="text-center mb-10">
-                                    <h2 className="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white mb-3">
-                                        آماده‌ای؟ نسخه دلخواهت رو بگیر
-                                    </h2>
-                                    <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
-                                        هر دو نسخه کاملاً رایگان هستن و مستقیم از گیت‌هاب منتشر میشن
-                                    </p>
-                                </div>
-
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                    {/* کارت نسخه Setup */}
-                                    <div className="relative overflow-hidden rounded-3xl bg-white dark:bg-cardbg border border-emeraldneon/50 p-7 sm:p-8 flex flex-col justify-between shadow-[0_0_45px_-15px_rgba(46,229,157,0.25)] group">
-                                        {/* افکت درخشش عبوری Shimmer */}
-                                        <div className="pointer-events-none absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-emeraldneon/15 to-transparent animate-shimmer-sweep"></div>
-
-                                        <div>
-                                            <div className="flex items-center justify-between mb-4">
-                                                <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-emeraldneon text-obsidian">
-                                                    پیشنهادی (Setup)
-                                                </span>
-                                                <span className="font-mono text-xs text-slate-500 dark:text-slate-400">~ 83.4 MB (.exe)</span>
-                                            </div>
-
-                                            <h3 className="text-2xl font-black text-slate-900 dark:text-white mb-2">نسخه نصبی ویندوز</h3>
-                                            <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                                                نصب سریع با ساخت شورتکات روی دسکتاپ و منوی استارت، همراه با پشتیبانی از آپدیت‌های بعدی.
-                                            </p>
-                                        </div>
-
-                                        <button
-                                            onClick={() => handleDownloadClick('Setup')}
-                                            className="w-full py-3.5 px-6 rounded-xl bg-emeraldneon hover:brightness-110 text-obsidian font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg transition-all cursor-pointer"
-                                        >
-                                            <IconSvg d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" className="w-4 h-4" />
-                                            <span>دانلود Xero Setup v2.3.1</span>
-                                        </button>
-                                    </div>
-
-                                    {/* کارت نسخه Portable */}
-                                    <div className="relative overflow-hidden rounded-3xl bg-white dark:bg-cardbg border border-slate-200 dark:border-cardborder hover:border-slate-400 dark:hover:border-slate-600 p-7 sm:p-8 flex flex-col justify-between transition-colors group">
-                                        <div>
-                                            <div className="flex items-center justify-between mb-4">
-                                                <span className="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200">
-                                                    بدون نیاز به نصب
-                                                </span>
-                                                <span className="font-mono text-xs text-slate-500 dark:text-slate-400">~ 83.2 MB (.zip)</span>
-                                            </div>
-
-                                            <h3 className="text-2xl font-black text-slate-900 dark:text-white mb-2">نسخه پرتابل (Portable)</h3>
-                                            <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                                                فقط اکسترکت کن و فایل اجرایی رو باز کن! مناسب برای فلش مموری یا کسایی که نمی‌خوان چیزی نصب کنن.
-                                            </p>
-                                        </div>
-
-                                        <button
-                                            onClick={() => handleDownloadClick('Portable')}
-                                            className="w-full py-3.5 px-6 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-900 dark:text-white border border-slate-200 dark:border-cardborder font-extrabold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
-                                        >
-                                            <IconSvg d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" className="w-4 h-4 text-emerald-600 dark:text-emeraldneon" />
-                                            <span>دانلود Xero Portable v2.3.1</span>
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </section>
-
-                        {/* ================= بخش ۵: GITHUB ARCHITECTURE & MULTI-LANGUAGE STACK ================= */}
-                        <section id="github-arch" className="py-12 px-4 sm:px-6 reveal-on-scroll">
-                            <div className="max-w-5xl mx-auto rounded-3xl bg-white/85 dark:bg-cardbg/70 border border-slate-200 dark:border-cardborder p-6 sm:p-8 shadow-sm">
-                                <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-slate-200 dark:border-cardborder pb-6 mb-6">
-                                    <div>
-                                        <div className="flex items-center gap-2 text-emerald-600 dark:text-emeraldneon font-mono text-xs mb-1.5">
-                                            <span>GITHUB PAGES READY</span>
-                                            <span>•</span>
-                                            <span>HYBRID ARCHITECTURE</span>
-                                        </div>
-                                        <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">
-                                           ساختار ساده پروژه Xero
-                                        </h3>
-                                    </div>
-
-                                    {/* بج‌های تکنولوژی */}
-                                    <div className="flex flex-wrap gap-2 font-mono text-xs">
-                                        <span className="px-3 py-1 rounded-lg bg-[#e34c26]/15 text-[#d94823] dark:text-[#ff7b54] border border-[#e34c26]/30">HTML</span>
-                                        <span className="px-3 py-1 rounded-lg bg-[#264de4]/15 text-[#264de4] dark:text-[#689dff] border border-[#264de4]/30">CSS</span>
-                                        <span className="px-3 py-1 rounded-lg bg-[#0284c7]/15 text-[#0284c7] dark:text-[#61dafb] border border-[#61dafb]/30">JavaScript</span>
-                                        <span className="px-3 py-1 rounded-lg bg-emeraldneon/15 text-emerald-700 dark:text-emeraldneon border border-emeraldneon/30">SVG</span>
-                                    </div>
-                                </div>
-
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center text-sm">
-                                    <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-                                        برای نمایش خودکار اسکرین‌شات‌های هر کشور در دو حالت روز و شب، کافیست فایل‌های تصویر را دقیقاً با نام‌های روبه‌رو در کنار{' '}
-                                        <code className="font-mono text-emerald-700 dark:text-emeraldneon bg-slate-100 dark:bg-black/50 px-1.5 py-0.5 rounded">index.html</code>{' '}
-                                        در مخزن گیت‌هاب قرار دهید:
-                                    </p>
-
-                                    <div dir="ltr" className="font-mono text-xs bg-[#090b10] border border-cardborder rounded-xl p-4 text-slate-300 leading-relaxed">
-                                        <div className="text-slate-500">// Project Xero</div>
-                                        <div className="text-[#ff7f50]">├── index.html</div>
-                                        <div className="text-amber-300">├── coat of arms <span className="text-slate-500">// نماد هر فکشن</span></div>
-                                        <div className="text-teal-300">├── logo.png <span className="text-slate-500">// لوگو برنامه</span></div>
-                                        <div className="text-amber-400">├── main.js </div>
-                                        <div className="text-sky-400">├── app.js</div>
-                                        <div className="text-emerald-400">├── calc.js </div>
-                                        <div className="text-violet-400">├── style.css</div>
-                                        <div className="text-teal-400">├── preload.js</div>
-                                        <div className="text-slate-400">├── package-lock.json</div>
-                                        <div className="text-rose-400">└── README.md</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </section>
-                    </main>
-
-                    {/* ================= فوتر (FOOTER) ================= */}
-                    <footer className="border-t border-slate-200 dark:border-cardborder bg-white dark:bg-[#050608] py-8 px-4 sm:px-6 mt-10">
-                        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
-                            <div className="flex items-center gap-2">
-                                <span className="font-extrabold text-slate-900 dark:text-white text-sm">
-                                    Xero <span className="text-emerald-600 dark:text-emeraldneon">Calculator</span>
-                                </span>
-                                <span>— ساخته شده با عشق برای جامعه گیمرهای War Thunder</span>
-                            </div>
-
-                            <div className="flex items-center gap-5">
-                                <a
-                                    href="https://live.warthunder.com/user/Parthius/"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="hover:text-emerald-600 dark:hover:text-emeraldneon transition-colors flex items-center gap-1.5 font-semibold"
-                                >
-                                    <span>پروفایل Parthius در WT Live</span>
-                                    <IconSvg d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" className="w-3.5 h-3.5" />
-                                </a>
-                            </div>
-                        </div>
-                    </footer>
-
-                    {/* ================= مودال بزرگ‌نمایی اسکرین‌شات (LIGHTBOX MODAL) ================= */}
-                    {lightboxData && (
-                        <div
-                            onClick={() => setLightboxData(null)}
-                            className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 animate-fadeIn"
-                        >
-                            <div
-                                onClick={(e) => e.stopPropagation()}
-                                className="max-w-5xl w-full rounded-2xl bg-[#0d1017] border border-white/15 overflow-hidden shadow-2xl"
-                            >
-                                <div className="flex items-center justify-between px-5 py-3.5 bg-[#131722] border-b border-white/10">
-                                    <div className="flex items-center gap-2.5">
-                                        <span
-                                            className="w-3 h-3 rounded-full"
-                                            style={{ backgroundColor: lightboxData.theme.accent }}
-                                        />
-                                        <span className="font-bold text-sm text-white">
-                                            نمایش کامل اسکرین‌شات ({lightboxData.isDayMode ? 'حالت روز' : 'حالت شب'}) — {lightboxData.filePath}
-                                        </span>
-                                    </div>
-                                    <button
-                                        onClick={() => setLightboxData(null)}
-                                        className="px-3 py-1 rounded-lg bg-white/10 hover:bg-red-500/20 hover:text-red-400 text-xs font-bold text-slate-300 transition-colors cursor-pointer"
-                                    >
-                                        بستن (ESC)
-                                    </button>
-                                </div>
-
-                                <div className="p-4 sm:p-6 bg-[#07090d] flex items-center justify-center">
-                                    {!lightboxData.isFallback ? (
-                                        <img
-                                            src={lightboxData.filePath}
-                                            alt={lightboxData.theme.label}
-                                            className="max-h-[75vh] w-auto rounded-xl border border-white/10"
-                                        />
-                                    ) : (
-                                        <div className="text-center py-12 px-6 max-w-lg">
-                                            <div
-                                                className="w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center font-black text-2xl text-obsidian"
-                                                style={{ backgroundColor: lightboxData.theme.accent }}
-                                            >
-                                                X
-                                            </div>
-                                            <h4 className="text-xl font-black text-white mb-2">
-                                                اسکرین‌شات {lightboxData.isDayMode ? 'حالت روز' : 'حالت شب'}
-                                            </h4>
-                                            <p className="text-sm text-slate-400 leading-relaxed mb-4">
-                                                وقتی پروژه را در GitHub آپلود کنید، فایل تصویر خود را در کنار <code className="font-mono text-white">index.html</code> با نام زیر قرار دهید تا به صورت خودکار بارگذاری شود:
-                                            </p>
-                                            <code
-                                                dir="ltr"
-                                                className="inline-block font-mono text-xs px-4 py-2 rounded-xl bg-black border border-white/10 text-emeraldneon"
-                                            >
-                                                {lightboxData.filePath}
-                                            </code>
-                                        </div>
-                                    )}
-                                </div>
-                            </div>
-                        </div>
-                    )}
-
-                    {/* ================= نوتیفیکیشن شناور دانلود ================= */}
-                    {toastMessage && (
-                        <div className="fixed bottom-5 right-5 z-50 max-w-sm bg-white dark:bg-cardbg border border-emeraldneon/50 text-slate-900 dark:text-white px-4 py-3.5 rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.45)] flex items-center gap-3">
-                            <span className="w-2.5 h-2.5 rounded-full bg-emeraldneon animate-ping shrink-0"></span>
-                            <span className="text-xs sm:text-sm font-medium leading-snug">{toastMessage}</span>
-                        </div>
-                    )}
-                </div>
-            );
-        }
-
-        const root = ReactDOM.createRoot(document.getElementById('root'));
-        root.render(<App />);
-    </script>
-
-    <!-- اجرای ایمن کامپایلر Babel در حالت کلاسیک بدون تزریق import -->
-    <script>
-        (function initXeroApp() {
-            try {
-                const sourceEl = document.getElementById('xero-jsx-source');
-                if (!sourceEl) return;
-
-                const compiled = Babel.transform(sourceEl.textContent, {
-                    presets: [
-                        ['react', { runtime: 'classic' }]
-                    ],
-                    sourceType: 'script'
-                }).code;
-
-                const runner = new Function(compiled);
-                runner();
-            } catch (err) {
-                console.error('Xero Render Error:', err);
-                const rootEl = document.getElementById('root');
-                if (rootEl) {
-                    rootEl.innerHTML = '<div style="padding:2rem;text-align:center;color:#f87171;font-family:sans-serif;">خطا در بارگذاری رابط کاربری. لطفاً صفحه را رفرش کنید.</div>';
-                }
+                                })
+                            )
+                        ),
+                        h(
+                            'section',
+                            { id: 'features', className: 'py-16 sm:py-24 px-4 sm:px-6' },
+                            h(
+                                'div',
+                                { className: 'max-w-6xl mx-auto' },
+                                h(
+                                    'div',
+                                    { className: 'text-center mb-12 reveal-on-scroll' },
+                                    h('span', { className: 'font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emeraldneon block mb-2' }, 'BUILT FOR GRINDERS'),
+                                    h('h2', { className: 'text-2xl sm:text-4xl font-black text-slate-900 dark:text-white mb-3' }, 'همه چی برای یه ایونت بی‌دردسر'),
+                                    h('p', { className: 'text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-xl mx-auto' }, 'بدون شلوغ‌بازی و تبلیغات؛ دقیقاً همون ابزارهایی که وسط ایونت‌های War Thunder لازمت میشه')
+                                ),
+                                h(
+                                    'div',
+                                    { className: 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5' },
+                                    FEATURES_LIST.map((feat, idx) => h(FeatureSpotlightCard, { key: feat.id, feature: feat, index: idx }))
+                                )
+                            )
+                        ),
+                        h(
+                            'section',
+                            { id: 'download', className: 'py-16 px-4 sm:px-6 reveal-on-scroll' },
+                            h(
+                                'div',
+                                { className: 'max-w-5xl mx-auto' },
+                                h(
+                                    'div',
+                                    { className: 'text-center mb-10' },
+                                    h('h2', { className: 'text-2xl sm:text-4xl font-black text-slate-900 dark:text-white mb-3' }, 'آماده‌ای؟ نسخه دلخواهت رو بگیر'),
+                                    h('p', { className: 'text-sm sm:text-base text-slate-600 dark:text-slate-400' }, 'هر دو نسخه کاملاً رایگان هستن و مستقیم از گیت‌هاب منتشر میشن')
+                                ),
+                                h(
+                                    'div',
+                                    { className: 'grid grid-cols-1 md:grid-cols-2 gap-6' },
+                                    h(
+                                        'div',
+                                        { className: 'relative overflow-hidden rounded-3xl bg-white dark:bg-cardbg border border-emeraldneon/50 p-7 sm:p-8 flex flex-col justify-between shadow-[0_0_45px_-15px_rgba(46,229,157,0.25)] group' },
+                                        h('div', { className: 'pointer-events-none absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-emeraldneon/15 to-transparent animate-shimmer-sweep' }),
+                                        h(
+                                            'div',
+                                            null,
+                                            h(
+                                                'div',
+                                                { className: 'flex items-center justify-between mb-4' },
+                                                h('span', { className: 'px-3 py-1 rounded-full text-xs font-extrabold bg-emeraldneon text-obsidian' }, 'پیشنهادی (Setup)'),
+                                                h('span', { className: 'font-mono text-xs text-slate-500 dark:text-slate-400' }, '~ 83.4 MB (.exe)')
+                                            ),
+                                            h('h3', { className: 'text-2xl font-black text-slate-900 dark:text-white mb-2' }, 'نسخه نصبی ویندوز'),
+                                            h('p', { className: 'text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6' }, 'نصب سریع با ساخت شورتکات روی دسکتاپ و منوی استارت، همراه با پشتیبانی از آپدیت‌های بعدی.')
+                                        ),
+                                        h(
+                                            'a',
+                                            {
+                                                href: DOWNLOAD_LINKS.Setup,
+                                                download: true,
+                                                onClick: () => handleDownloadClick('Setup'),
+                                                className: 'w-full py-3.5 px-6 rounded-xl bg-emeraldneon hover:brightness-110 text-obsidian font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg transition-all cursor-pointer'
+                                            },
+                                            h(IconSvg, { d: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3', className: 'w-4 h-4' }),
+                                            h('span', null, 'دانلود Xero Setup v2.3.1')
+                                        )
+                                    ),
+                                    h(
+                                        'div',
+                                        { className: 'relative overflow-hidden rounded-3xl bg-white dark:bg-cardbg border border-slate-200 dark:border-cardborder hover:border-slate-400 dark:hover:border-slate-600 p-7 sm:p-8 flex flex-col justify-between transition-colors group' },
+                                        h(
+                                            'div',
+                                            null,
+                                            h(
+                                                'div',
+                                                { className: 'flex items-center justify-between mb-4' },
+                                                h('span', { className: 'px-3 py-1 rounded-full text-xs font-bold bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200' }, 'بدون نیاز به نصب'),
+                                                h('span', { className: 'font-mono text-xs text-slate-500 dark:text-slate-400' }, '~ 83.2 MB (.exe)')
+                                            ),
+                                            h('h3', { className: 'text-2xl font-black text-slate-900 dark:text-white mb-2' }, 'نسخه پرتابل (Portable)'),
+                                            h('p', { className: 'text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6' }, 'فقط اکسترکت کن و فایل اجرایی رو باز کن! مناسب برای فلش مموری یا کسایی که نمی‌خوان چیزی نصب کنن.')
+                                        ),
+                                        h(
+                                            'a',
+                                            {
+                                                href: DOWNLOAD_LINKS.Portable,
+                                                download: true,
+                                                onClick: () => handleDownloadClick('Portable'),
+                                                className: 'w-full py-3.5 px-6 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-900 dark:text-white border border-slate-200 dark:border-cardborder font-extrabold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer'
+                                            },
+                                            h(IconSvg, { d: 'M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z', className: 'w-4 h-4 text-emerald-600 dark:text-emeraldneon' }),
+                                            h('span', null, 'دانلود Xero Portable v2.3.1')
+                                        )
+                                    )
+                                )
+                            )
+                        ),
+                        h(
+                            'section',
+                            { id: 'github-arch', className: 'py-12 px-4 sm:px-6 reveal-on-scroll' },
+                            h(
+                                'div',
+                                { className: 'max-w-5xl mx-auto rounded-3xl bg-white/85 dark:bg-cardbg/70 border border-slate-200 dark:border-cardborder p-6 sm:p-8 shadow-sm' },
+                                h(
+                                    'div',
+                                    { className: 'flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-slate-200 dark:border-cardborder pb-6 mb-6' },
+                                    h(
+                                        'div',
+                                        null,
+                                        h('div', { className: 'flex items-center gap-2 text-emerald-600 dark:text-emeraldneon font-mono text-xs mb-1.5' }, 'GITHUB PAGES READY • HYBRID ARCHITECTURE'),
+                                        h('h3', { className: 'text-xl font-extrabold text-slate-900 dark:text-white' }, 'ساختار ساده پروژه Xero')
+                                    ),
+                                    h(
+                                        'div',
+                                        { className: 'flex flex-wrap gap-2 font-mono text-xs' },
+                                        h('span', { className: 'px-3 py-1 rounded-lg bg-[#e34c26]/15 text-[#d94823] dark:text-[#ff7b54] border border-[#e34c26]/30' }, 'HTML'),
+                                        h('span', { className: 'px-3 py-1 rounded-lg bg-[#264de4]/15 text-[#264de4] dark:text-[#689dff] border border-[#264de4]/30' }, 'CSS'),
+                                        h('span', { className: 'px-3 py-1 rounded-lg bg-[#0284c7]/15 text-[#0284c7] dark:text-[#61dafb] border border-[#61dafb]/30' }, 'JavaScript'),
+                                        h('span', { className: 'px-3 py-1 rounded-lg bg-emeraldneon/15 text-emerald-700 dark:text-emeraldneon border border-emeraldneon/30' }, 'SVG')
+                                    )
+                                ),
+                                h(
+                                    'div',
+                                    { className: 'grid grid-cols-1 md:grid-cols-2 gap-6 items-center text-sm' },
+                                    h('p', { className: 'text-slate-600 dark:text-slate-400 leading-relaxed' }, 'برای نمایش خودکار اسکرین‌شات‌های هر کشور در دو حالت روز و شب، کافیست فایل‌های تصویر را دقیقاً با نام‌های روبه‌رو در کنار index.html در مخزن گیت‌هاب قرار دهید.'),
+                                    h(
+                                        'div',
+                                        { dir: 'ltr', className: 'font-mono text-xs bg-[#090b10] border border-cardborder rounded-xl p-4 text-slate-300 leading-relaxed' },
+                                        h('div', { className: 'text-slate-500' }, '// Project Xero'),
+                                        h('div', { className: 'text-[#ff7f50]' }, '├── index.html'),
+                                        h('div', { className: 'text-amber-300' }, '├── coat of arms ', h('span', { className: 'text-slate-500' }, '// نماد هر فکشن')),
+                                        h('div', { className: 'text-teal-300' }, '├── logo.png ', h('span', { className: 'text-slate-500' }, '// لوگو برنامه')),
+                                        h('div', { className: 'text-amber-400' }, '├── main.js'),
+                                        h('div', { className: 'text-sky-400' }, '├── app.js'),
+                                        h('div', { className: 'text-emerald-400' }, '├── calc.js'),
+                                        h('div', { className: 'text-violet-400' }, '├── style.css'),
+                                        h('div', { className: 'text-teal-400' }, '├── preload.js'),
+                                        h('div', { className: 'text-slate-400' }, '├── package-lock.json'),
+                                        h('div', { className: 'text-rose-400' }, '└── README.md')
+                                    )
+                                )
+                            )
+                        )
+                    ),
+                    h(
+                        'footer',
+                        { className: 'border-t border-slate-200 dark:border-cardborder bg-white dark:bg-[#050608] py-8 px-4 sm:px-6 mt-10' },
+                        h(
+                            'div',
+                            { className: 'max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400' },
+                            h(
+                                'div',
+                                { className: 'flex items-center gap-2' },
+                                h('span', { className: 'font-extrabold text-slate-900 dark:text-white text-sm' }, 'Xero ', h('span', { className: 'text-emerald-600 dark:text-emeraldneon' }, 'Calculator')),
+                                h('span', null, '— ساخته شده با عشق برای جامعه گیمرهای War Thunder')
+                            ),
+                            h(
+                                'a',
+                                {
+                                    href: 'https://live.warthunder.com/user/Parthius/',
+                                    target: '_blank',
+                                    rel: 'noopener noreferrer',
+                                    className: 'hover:text-emerald-600 dark:hover:text-emeraldneon transition-colors flex items-center gap-1.5 font-semibold'
+                                },
+                                h('span', null, 'پروفایل Parthius در WT Live'),
+                                h(IconSvg, { d: 'M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3', className: 'w-3.5 h-3.5' })
+                            )
+                        )
+                    ),
+                    lightboxData && h(
+                        'div',
+                        {
+                            onClick: () => setLightboxData(null),
+                            className: 'fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-8'
+                        },
+                        h(
+                            'div',
+                            {
+                                onClick: (e) => e.stopPropagation(),
+                                className: 'max-w-5xl w-full rounded-2xl bg-[#0d1017] border border-white/15 overflow-hidden shadow-2xl'
+                            },
+                            h(
+                                'div',
+                                { className: 'flex items-center justify-between px-5 py-3.5 bg-[#131722] border-b border-white/10' },
+                                h(
+                                    'div',
+                                    { className: 'flex items-center gap-2.5' },
+                                    h('span', { className: 'w-3 h-3 rounded-full', style: { backgroundColor: lightboxData.theme.accent } }),
+                                    h('span', { className: 'font-bold text-sm text-white' }, `نمایش کامل اسکرین‌شات (${lightboxData.isDayMode ? 'حالت روز' : 'حالت شب'}) — ${lightboxData.filePath}`)
+                                ),
+                                h(
+                                    'button',
+                                    {
+                                        onClick: () => setLightboxData(null),
+                                        className: 'px-3 py-1 rounded-lg bg-white/10 hover:bg-red-500/20 hover:text-red-400 text-xs font-bold text-slate-300 transition-colors cursor-pointer'
+                                    },
+                                    'بستن (ESC)'
+                                )
+                            ),
+                            h(
+                                'div',
+                                { className: 'p-4 sm:p-6 bg-[#07090d] flex items-center justify-center' },
+                                !lightboxData.isFallback
+                                    ? h('img', { src: lightboxData.filePath, alt: lightboxData.theme.label, className: 'max-h-[75vh] w-auto rounded-xl border border-white/10' })
+                                    : h(
+                                          'div',
+                                          { className: 'text-center py-12 px-6 max-w-lg' },
+                                          h('h4', { className: 'text-xl font-black text-white mb-2' }, `اسکرین‌شات ${lightboxData.isDayMode ? 'حالت روز' : 'حالت شب'}`),
+                                          h('p', { className: 'text-sm text-slate-400 leading-relaxed mb-4' }, 'فایل تصویر را در کنار index.html با نام زیر قرار دهید:'),
+                                          h('code', { dir: 'ltr', className: 'inline-block font-mono text-xs px-4 py-2 rounded-xl bg-black border border-white/10 text-emeraldneon' }, lightboxData.filePath)
+                                      )
+                            )
+                        )
+                    ),
+                    toastMessage && h(
+                        'div',
+                        { className: 'fixed bottom-5 right-5 z-50 max-w-sm bg-white dark:bg-cardbg border border-emeraldneon/50 text-slate-900 dark:text-white px-4 py-3.5 rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.45)] flex items-center gap-3' },
+                        h('span', { className: 'w-2.5 h-2.5 rounded-full bg-emeraldneon animate-ping shrink-0' }),
+                        h('span', { className: 'text-xs sm:text-sm font-medium leading-snug' }, toastMessage)
+                    )
+                );
             }
+
+            const root = ReactDOM.createRoot(document.getElementById('root'));
+            root.render(h(App));
         })();
     </script>
 </body>
